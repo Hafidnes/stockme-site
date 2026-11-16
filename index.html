@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<script>document.documentElement.classList.add("js")</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StockMe — Gestion de stock pour revendeurs, sur iPhone et iPad</title>
+<meta name="description" content="Retrouve chaque article que tu revends : photos, emplacements, statuts et ventes. Importe tes annonces Vinted, Leboncoin ou eBay. Sans compte, tes données restent sur ton appareil.">
+<meta property="og:title" content="StockMe — Chaque article à sa place">
+<meta property="og:description" content="Ton stock de revente organisé : emplacements, annonces importées, ventes et bénéfice. Sans compte.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hafidnes.github.io/stockme-site/assets/shot-stock-clair.jpg">
+<meta name="apple-itunes-app" content="app-id=6782598173">
+<link rel="icon" href="assets/touch-icon.png">
+<link rel="apple-touch-icon" href="assets/touch-icon.png">
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#f4f6fb; --bg-2:#e9eef8; --card:#ffffff; --ink:#0f172a; --ink-2:#475569; --muted:#64748b;
+    --line:#dde4ef; --accent:#0067d9; --a1:#3b8cff; --a2:#0067d9; --a3:#0047a8; --ok:#18783d; --warn:#9d5300; --ship:#5856d6;
+    --soft:#eef2f8; --shadow:0 24px 60px -28px rgba(0,71,168,.45);
+    --round:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0b0f17; --bg-2:#111827; --card:#161d2b; --ink:#f1f5f9; --ink-2:#c3cddb; --muted:#94a3b8;
+           --line:#263043; --accent:#5aa2ff; --ok:#34c759; --warn:#ff9f0a; --ship:#8e8cf0; --soft:#1e2738;
+           --shadow:0 24px 60px -28px rgba(0,0,0,.85); }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{max-width:100%;display:block}
+  a{color:var(--accent)}
+  .wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+  .grad{background:linear-gradient(120deg,var(--a1),var(--a2) 55%,var(--a3));-webkit-background-clip:text;background-clip:text;color:transparent}
+  @media (prefers-color-scheme: dark){ .grad{background:linear-gradient(120deg,#7fb6ff,#5aa2ff 55%,#3b8cff);-webkit-background-clip:text;background-clip:text} }
+
+  nav{position:sticky;top:0;z-index:20;backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);
+    background:color-mix(in srgb,var(--bg) 80%,transparent);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+  nav .wrap{display:flex;align-items:center;gap:1.5rem;height:3.75rem}
+  .brand{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.1rem;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+  .brand img{width:32px;height:32px;border-radius:8px}
+  nav .links{display:flex;gap:1.4rem;margin-left:auto}
+  nav .links a{color:var(--ink-2);text-decoration:none;font-size:.94rem;font-weight:550}
+  nav .links a:hover{color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;gap:.55rem;background:linear-gradient(120deg,var(--a1),var(--a2) 60%,var(--a3));
+    color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:.8rem 1.5rem;font-size:1rem;
+    box-shadow:0 12px 28px -14px rgba(0,103,217,.8);transition:transform .2s ease, box-shadow .2s ease}
+  .btn:hover{transform:translateY(-2px)}
+  .btn svg{width:1.15em;height:1.15em;fill:currentColor}
+  .btn.small{padding:.5rem 1.05rem;font-size:.9rem;box-shadow:none}
+
+  /* Ouverture et démonstration vivante */
+  .hero{position:relative;padding:4rem 0 4.5rem}
+  .hero::before{content:"";position:absolute;inset:-12rem -20% auto;height:44rem;z-index:-1;
+    background:radial-gradient(42rem 26rem at 78% 30%,color-mix(in srgb,var(--a1) 24%,transparent),transparent 70%),
+               radial-gradient(34rem 22rem at 12% 12%,color-mix(in srgb,var(--ok) 16%,transparent),transparent 70%)}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
+  .eyebrow{display:inline-block;font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem}
+  h1{font-size:clamp(2.4rem,6vw,4.1rem);line-height:1.03;letter-spacing:-.04em;margin:0 0 1.25rem;font-weight:850}
+  .lead{font-size:1.18rem;color:var(--ink-2);max-width:31rem;margin:0 0 2rem}
+  .meta{margin-top:1rem;color:var(--muted);font-size:.9rem}
+
+  .stage{position:relative;justify-self:center;width:min(100%,20.5rem);aspect-ratio:9/19.3;container-type:inline-size}
+  .phone{position:absolute;inset:0;border-radius:13cqw;overflow:hidden;background:var(--bg);
+    box-shadow:0 0 0 2.6cqw #0d1117,0 0 0 3cqw #39414d,var(--shadow)}
+  .island{position:absolute;top:3.2cqw;left:50%;transform:translateX(-50%);width:31%;height:8.6cqw;background:#000;border-radius:999px;z-index:3}
+  .app{position:absolute;inset:0;padding:15cqw 4.5cqw 4cqw;display:flex;flex-direction:column;gap:3cqw;font-size:4cqw;color:var(--ink)}
+  .app .sb{position:absolute;top:4.6cqw;left:9cqw;font:650 4.2cqw/1 -apple-system,sans-serif}
+  .app h4{margin:0;font-size:8.6cqw;letter-spacing:-.03em;font-weight:800}
+  .tabs{display:flex;gap:1.8cqw;overflow:hidden}
+  .tabs button{flex:0 0 auto;border:0;cursor:pointer;border-radius:999px;padding:1.9cqw 3.2cqw;background:var(--card);color:var(--ink);
+    font:700 3.5cqw/1 -apple-system,sans-serif;display:flex;gap:1.4cqw;align-items:center;box-shadow:0 1px 0 var(--line)}
+  .tabs button span{color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+  .tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+  .tabs button[aria-pressed="true"] span{color:var(--bg)}
+  .count{font-size:3.3cqw;color:var(--muted);font-weight:600}
+  .cards{display:flex;flex-direction:column;gap:2.4cqw;min-height:0;flex:1}
+  .card{display:flex;align-items:center;gap:2.6cqw;background:var(--card);border-radius:5cqw;padding:2.4cqw;box-shadow:0 4px 14px -8px rgba(15,23,42,.25);
+    transition:opacity .35s ease, transform .35s ease}
+  .card.out{opacity:0;transform:translateX(-12px)}
+  .card img,.card .ph{width:15cqw;height:15cqw;border-radius:3.4cqw;object-fit:cover;flex:0 0 auto;background:var(--soft);
+    display:grid;place-items:center;font-weight:800;font-size:4cqw}
+  .card .tx{flex:1;min-width:0}
+  .card b{display:block;font-size:3.9cqw;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card small{display:block;color:var(--muted);font-size:3cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card .row{display:flex;align-items:center;gap:1.6cqw;margin-top:1cqw}
+  .card .price{font-weight:750;font-size:3.6cqw;font-variant-numeric:tabular-nums}
+  .pill{font-size:2.8cqw;font-weight:750;border-radius:999px;padding:.6cqw 2cqw}
+  .s-stock{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+  .s-pub{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent)}
+  .s-ship{color:var(--ship);background:color-mix(in srgb,var(--ship) 16%,transparent)}
+  .s-sold{color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
+  .act{flex:0 0 17cqw;border:0;border-radius:3.6cqw;background:var(--soft);color:var(--ink);cursor:pointer;padding:2cqw 1cqw;
+    font:700 2.9cqw/1.15 -apple-system,sans-serif;display:flex;flex-direction:column;align-items:center;gap:1cqw}
+  .act i{font-style:normal;line-height:1;display:block}
+  .act svg{width:5.4cqw;height:5.4cqw;display:block;margin:0 auto .8cqw;fill:currentColor}
+  .ic-sell{color:var(--ok)} .ic-pub{color:var(--accent)} .ic-done{color:var(--muted, #7a8597)}
+  .act:disabled{opacity:.45;cursor:default}
+  .toast{position:absolute;left:4.5cqw;right:4.5cqw;bottom:4cqw;background:var(--card);border:1px solid var(--line);border-radius:4cqw;
+    padding:3cqw 4cqw;font-size:3.4cqw;display:flex;justify-content:space-between;gap:2cqw;box-shadow:var(--shadow);
+    opacity:0;transform:translateY(8px);transition:opacity .3s ease, transform .3s ease;pointer-events:none}
+  .toast.show{opacity:1;transform:none}
+  .toast b{color:var(--accent)}
+  .hint{position:absolute;bottom:-3.2rem;left:0;right:0;text-align:center;color:var(--muted);font-size:.86rem}
+
+  section{padding:4.5rem 0}
+  .head{max-width:40rem;margin:0 0 2.5rem}
+  h2{font-size:clamp(1.8rem,3.6vw,2.6rem);letter-spacing:-.035em;line-height:1.1;margin:0 0 .8rem;font-weight:820}
+  .head p{color:var(--ink-2);font-size:1.08rem;margin:0}
+  .tint{background:var(--bg-2)}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+  .feat{background:var(--card);border:1px solid var(--line);border-radius:1.4rem;padding:1.5rem;transition:transform .25s ease, box-shadow .25s ease}
+  .feat:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .feat .ic{width:2.75rem;height:2.75rem;border-radius:.85rem;display:grid;place-items:center;margin-bottom:1rem;
+    background:color-mix(in srgb,var(--accent) 14%,transparent)}
+  .feat .ic svg{width:1.4rem;height:1.4rem;stroke:var(--accent);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .feat h3{font-size:1.08rem;margin:0 0 .35rem;letter-spacing:-.01em}
+  .feat p{margin:0;color:var(--ink-2);font-size:.95rem}
+  .tag{display:inline-block;margin-left:.35rem;font-size:.68rem;font-weight:750;letter-spacing:.04em;vertical-align:middle;
+    padding:.1rem .45rem;border-radius:999px;color:#fff;background:linear-gradient(120deg,var(--a1),var(--a2))}
+
+  /* Captures dans un cadre d'iPhone avec îlot */
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+  .duo.flip .shots{order:2}
+  .shots{display:flex;gap:1.2rem;justify-content:center;align-items:flex-end}
+  .device{position:relative;width:44%;container-type:inline-size}
+  .device img{width:100%;height:auto;border-radius:12.5cqw;box-shadow:0 0 0 2.6cqw #0d1117,0 0 0 3cqw #39414d,var(--shadow)}
+  .device::after{content:"";position:absolute;top:2.9cqw;left:50%;transform:translateX(-50%);width:31%;height:8.4cqw;background:#000;border-radius:999px}
+  /* En sombre, l'îlot noir se confond avec l'écran : un liseré discret le garde visible. */
+  @media (prefers-color-scheme: dark){ .device::after,.island{box-shadow:0 0 0 1.5px rgba(255,255,255,.16), inset 0 0 0 1px rgba(255,255,255,.05)} }
+  .shots .device:last-child{transform:translateY(-1.6rem)}
+  .list{list-style:none;margin:1.5rem 0 0;padding:0;display:grid;gap:.9rem}
+  .list li{display:flex;gap:.8rem;color:var(--ink-2)}
+  .list li::before{content:"";flex:0 0 .55rem;height:.55rem;margin-top:.55rem;border-radius:50%;background:linear-gradient(120deg,var(--a1),var(--a2))}
+  .list b{color:var(--ink)}
+
+  .plans{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:46rem}
+  .plan{background:var(--card);border:1px solid var(--line);border-radius:1.5rem;padding:1.7rem}
+  .plan.plus{border:0;color:#fff;background:linear-gradient(140deg,var(--a1),var(--a2) 55%,var(--a3));box-shadow:var(--shadow)}
+  .plan h3{margin:0 0 .2rem;font-size:1.25rem}
+  .plan .price{font:800 1.9rem/1.2 var(--round);margin:.2rem 0 1rem}
+  .plan ul{margin:0;padding:0;list-style:none;display:grid;gap:.5rem;font-size:.96rem}
+  .plan li::before{content:"✓";margin-right:.55rem;font-weight:800}
+  .plan:not(.plus) li{color:var(--ink-2)}
+
+  .faq{max-width:46rem}
+  details{background:var(--card);border:1px solid var(--line);border-radius:1.1rem;padding:1rem 1.2rem;margin-bottom:.6rem}
+  summary{cursor:pointer;font-weight:650;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--accent);font-weight:800;font-size:1.2rem;line-height:1.2}
+  details[open] summary::after{content:"–"}
+  details p{color:var(--ink-2);margin:.7rem 0 0;font-size:.97rem}
+
+  .closing{text-align:center;padding:5rem 0}
+  .closing img{width:84px;height:84px;border-radius:20px;margin:0 auto 1.4rem;box-shadow:var(--shadow)}
+  .closing p{color:var(--ink-2);max-width:30rem;margin:0 auto 1.8rem;font-size:1.08rem}
+  .help{background:var(--card);border:1px solid var(--line);border-radius:1.4rem;padding:1.5rem;max-width:46rem;color:var(--ink-2)}
+  .help p{margin:0 0 .5rem}.help p:last-child{margin:0}
+  footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--muted);font-size:.88rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:1.25rem;align-items:center}
+  footer a{color:var(--muted)}
+  footer .sp{flex:1}
+
+  .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease}
+  .js .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    .hero{padding:2.5rem 0 5rem}
+    .hero .wrap,.duo{grid-template-columns:1fr;gap:2.5rem}
+    .duo.flip .shots{order:0}
+    .stage{width:min(82%,19rem)}
+    .grid{grid-template-columns:1fr 1fr}
+    nav .links{display:none}
+    nav .btn{margin-left:auto}
+    section{padding:3.2rem 0}
+  }
+  @media (max-width:560px){
+    .grid,.plans{grid-template-columns:1fr}
+    .device{width:47%}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .js .reveal{opacity:1;transform:none;transition:none}
+    .card,.toast,.feat,.btn{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="32" height="32">StockMe</a>
+    <div class="links">
+      <a href="#fonctions">Fonctions</a>
+      <a href="#ventes">Ventes</a>
+      <a href="#pro">StockMe Pro</a>
+      <a href="#questions">Questions</a>
+    </div>
+    <a class="btn small" href="https://apps.apple.com/fr/app/stockme-gestion-de-stock/id6782598173">Télécharger</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Gestion de stock pour la revente</span>
+      <h1>Chaque article <span class="grad">à sa place.</span></h1>
+      <p class="lead">Un article vendu&nbsp;? Retrouve-le sans fouiller chaque boîte. StockMe range ton stock de revente avec photos et emplacements, importe tes annonces Vinted, Leboncoin ou eBay, et suit tes ventes jusqu'au bénéfice.</p>
+      <a class="btn" href="https://apps.apple.com/fr/app/stockme-gestion-de-stock/id6782598173">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.19-1.73-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.11 8.79.73 1.06 1.6 2.25 2.75 2.21 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.7.71 2.87.69 1.19-.02 1.94-1.08 2.66-2.15.84-1.23 1.19-2.42 1.21-2.48-.03-.01-2.32-.89-2.34-3.54ZM14.2 6.1c.61-.74 1.02-1.77.91-2.8-.88.04-1.94.59-2.57 1.33-.56.65-1.06 1.7-.93 2.7.98.08 1.98-.5 2.59-1.23Z"/></svg>
+        Télécharger sur l'App&nbsp;Store
+      </a>
+      <p class="meta">Gratuit jusqu'à 15 articles · Sans compte · iPhone et iPad · iOS&nbsp;15.1 ou version ultérieure</p>
+    </div>
+
+    <div class="stage">
+      <div class="phone" role="group" aria-label="Démonstration : une liste de stock StockMe">
+        <div class="island" aria-hidden="true"></div>
+        <div class="app">
+          <span class="sb" aria-hidden="true">9:41</span>
+          <h4>StockMe</h4>
+          <div class="tabs" id="tabs" role="group" aria-label="Filtrer par statut"></div>
+          <div class="count" id="count" aria-live="polite"></div>
+          <div class="cards" id="cards"></div>
+        </div>
+        <div class="toast" id="toast" role="status"><span id="toastText"></span><b>Annuler</b></div>
+      </div>
+      <p class="hint">Essaie&nbsp;: touche un statut ou un bouton.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section id="fonctions">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2>Ton stock de revente, enfin rangé.</h2>
+      <p>Du carton au colis envoyé, StockMe garde la trace de chaque article et de l'endroit où il se trouve.</p>
+    </div>
+    <div class="grid">
+      <div class="feat reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h16v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1Z"/><path d="M3 4h18v3H3zM10 11h4"/></svg></div>
+        <h3>Des emplacements</h3>
+        <p>Boîte A1, dressing, étagère de l'atelier&nbsp;: chaque article sait où il dort. Renomme, fusionne ou déplace plusieurs articles d'un coup.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg></div>
+        <h3>Annonces importées</h3>
+        <p>Colle le lien d'une annonce Vinted, Leboncoin ou eBay, ou partage-la vers StockMe&nbsp;: les informations disponibles sont reprises, tu vérifies avant d'ajouter.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.5"/></svg></div>
+        <h3>Photos sur le vif</h3>
+        <p>Prends l'article en photo depuis l'app ou choisis une image de ta photothèque.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/></svg></div>
+        <h3>Un statut pour chaque étape</h3>
+        <p>En stock, publié, envoyé, vendu, archivé&nbsp;: des onglets avec compteurs pour voir où en est chaque article.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/><path d="M20 12H9"/></svg></div>
+        <h3>Des gestes rapides</h3>
+        <p>Glisse une carte pour l'archiver, appuie longuement pour en sélectionner plusieurs. Chaque changement de statut s'annule en un geste.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M9 4v16"/></svg></div>
+        <h3>iPhone et iPad</h3>
+        <p>Sur iPad, la liste et la fiche de l'article s'affichent côte à côte. Mode sombre, texte agrandi et VoiceOver pris en charge.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ventes" class="tint">
+  <div class="wrap duo">
+    <div class="shots reveal">
+      <div class="device"><picture><source srcset="assets/shot-finance-sombre.jpg" media="(prefers-color-scheme: dark)"><img src="assets/shot-finance-clair.jpg" alt="L'écran Finance de StockMe : montant encaissé, bénéfice et encaissements par mois" loading="lazy" width="603" height="1311"></picture></div>
+      <div class="device"><picture><source srcset="assets/shot-stock-sombre.jpg" media="(prefers-color-scheme: dark)"><img src="assets/shot-stock-clair.jpg" alt="La liste du stock dans StockMe, avec onglets de statut et cartes d'articles" loading="lazy" width="603" height="1311"></picture></div>
+    </div>
+    <div class="reveal">
+      <h2>De l'annonce à la vente, jusqu'au bénéfice.</h2>
+      <p style="color:var(--ink-2);font-size:1.08rem;margin:0">Enregistre chaque vente au prix réellement encaissé, et vois ce qu'il te reste vraiment.</p>
+      <ul class="list">
+        <li><span><b>Le montant encaissé et le bénéfice.</b> Encaissé moins prix d'achat et frais. Une vente sans prix d'achat est signalée au lieu de gonfler le résultat en silence.</span></li>
+        <li><span><b>Un graphique par mois.</b> Touche un mois pour n'afficher que ses ventes.</span></li>
+        <li><span><b>Des filtres utiles.</b> Période, plateforme, emplacement, catégorie, avec un calendrier pour les dates.</span></li>
+        <li><span><b>Un export CSV.</b> Compatible avec Excel, pour ta comptabilité.</span></li>
+        <li><span><b>Les annonces qui dorment.</b> StockMe repère les articles publiés depuis plus de 30&nbsp;jours sans vente.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="ajouter">
+  <div class="wrap duo flip">
+    <div class="reveal">
+      <h2>Ajouter un article prend quelques secondes.</h2>
+      <p style="color:var(--ink-2);font-size:1.08rem;margin:0">Depuis une annonce ou à la main, au choix&nbsp;: StockMe retient ta façon de faire.</p>
+      <ul class="list">
+        <li><span><b>Depuis une annonce.</b> Un lien, ou le bouton Partager de Safari ou de l'app du site&nbsp;: nom, prix et photo disponibles sont repris.</span></li>
+        <li><span><b>À la main.</b> Nom, prix, photo, emplacement, quantité. Le dernier emplacement utilisé est proposé.</span></li>
+        <li><span><b>Une marge estimée.</b> Indique ton prix d'achat et tes frais pour voir la marge avant même de vendre.</span></li>
+        <li><span><b>Un brouillon gardé.</b> Si tu quittes l'écran, ta saisie t'attend au retour.</span></li>
+      </ul>
+    </div>
+    <div class="shots reveal">
+      <div class="device"><picture><source srcset="assets/shot-ajouter-sombre.jpg" media="(prefers-color-scheme: dark)"><img src="assets/shot-ajouter-clair.jpg" alt="L'écran Ajouter de StockMe en mode « À la main », avec prise de photo" loading="lazy" width="603" height="1311"></picture></div>
+      <div class="device"><picture><source srcset="assets/shot-fiche-sombre.jpg" media="(prefers-color-scheme: dark)"><img src="assets/shot-fiche-clair.jpg" alt="La fiche d'un article dans StockMe : photo, prix, emplacement et historique" loading="lazy" width="603" height="1311"></picture></div>
+    </div>
+  </div>
+</section>
+
+<section id="vie-privee" class="tint">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2>Ton stock reste à toi.</h2>
+      <p>Pas de compte à créer, pas de publicité, pas de serveur d'inventaire.</p>
+    </div>
+    <div class="grid">
+      <div class="feat reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg></div>
+        <h3>Sur ton appareil</h3>
+        <p>Articles, photos, emplacements et historique restent dans l'espace privé de l'app, sur ton iPhone ou ton iPad.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg></div>
+        <h3>Sauvegarde complète</h3>
+        <p>Exporte une sauvegarde qui contient aussi tes photos, et restaure-la sur un autre appareil. Une copie de secours est créée avant chaque restauration.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.1 7.5 9.5 4.4-1.4 7.5-4.9 7.5-9.5V6Z"/><path d="m9 12 2.2 2.2L15.2 10"/></svg></div>
+        <h3>Statistiques facultatives</h3>
+        <p>Le partage de statistiques d'usage et de rapports d'erreur est désactivé par défaut. StockMe te pose la question une fois, et tu peux changer d'avis dans Réglages.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pro">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2>Gratuit pour commencer. Un seul achat pour aller plus loin.</h2>
+      <p>StockMe Pro s'achète une fois, sans abonnement ni renouvellement automatique.</p>
+    </div>
+    <div class="plans reveal">
+      <div class="plan">
+        <h3>StockMe</h3>
+        <div class="price">Gratuit</div>
+        <ul>
+          <li>Jusqu'à 15 articles</li>
+          <li>Jusqu'à 5 emplacements</li>
+          <li>Jusqu'à 10 annonces importées</li>
+          <li>Ventes, Finance et export CSV</li>
+          <li>Sauvegarde et restauration</li>
+        </ul>
+      </div>
+      <div class="plan plus">
+        <h3>StockMe Pro</h3>
+        <div class="price">Achat unique</div>
+        <ul>
+          <li>Articles illimités</li>
+          <li>Emplacements illimités</li>
+          <li>Annonces importées illimitées</li>
+          <li>Tout ce qu'offre la version gratuite</li>
+          <li>Prix affiché dans l'app, selon ton pays</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="questions" class="tint">
+  <div class="wrap">
+    <div class="head reveal"><h2>Questions fréquentes</h2></div>
+    <div class="faq reveal">
+      <details>
+        <summary>StockMe est-elle gratuite&nbsp;?</summary>
+        <p>Oui, jusqu'à 15 articles, 5 emplacements et 10 annonces importées. StockMe Pro lève ces limites en un <strong>achat unique</strong>, sans abonnement. La sauvegarde, la restauration et les exports restent gratuits.</p>
+      </details>
+      <details>
+        <summary>Faut-il créer un compte&nbsp;?</summary>
+        <p>Non. StockMe fonctionne sans compte&nbsp;: tu ouvres l'app et tu ajoutes ton premier article.</p>
+      </details>
+      <details>
+        <summary>Comment importer une annonce&nbsp;?</summary>
+        <p>Dans Ajouter, colle le lien de l'annonce et touche <em>Importer</em>, ou utilise le bouton Partager depuis le site ou l'app Vinted, Leboncoin ou eBay et choisis StockMe. Les informations disponibles sont reprises et tu les vérifies avant d'ajouter. Certains sites limitent parfois l'accès&nbsp;: la saisie à la main reste toujours possible.</p>
+      </details>
+      <details>
+        <summary>StockMe est-elle liée à Vinted, Leboncoin ou eBay&nbsp;?</summary>
+        <p>Non. StockMe est une app indépendante de ces sites&nbsp;; elle lit seulement les informations publiques des annonces que tu choisis d'importer.</p>
+      </details>
+      <details>
+        <summary>Comment est calculé le bénéfice&nbsp;?</summary>
+        <p>Montant encaissé moins prix d'achat et frais. Si une vente n'a pas de prix d'achat, elle est comptée à 0&nbsp;€ et StockMe l'indique sous le bénéfice, pour que tu saches que le chiffre est optimiste.</p>
+      </details>
+      <details>
+        <summary>J'ai changé d'iPhone, comment récupérer mon stock&nbsp;?</summary>
+        <p>Sur l'ancien appareil, ouvre Réglages&nbsp;› Données&nbsp;› <em>Exporter une sauvegarde</em>, puis sur le nouveau, <em>Restaurer une sauvegarde</em>. Pour StockMe Pro, touche <em>Restaurer mes achats</em> avec le même compte App&nbsp;Store.</p>
+      </details>
+      <details>
+        <summary>Est-ce que mes données partent quelque part&nbsp;?</summary>
+        <p>Ton inventaire reste sur ton appareil&nbsp;: StockMe ne l'envoie à aucun serveur. Si tu l'acceptes (c'est désactivé par défaut), des statistiques d'usage et des rapports d'erreur réduits sont envoyés à des services hébergés dans l'Union européenne, jamais tes articles, tes photos ou tes notes. Le détail et les prestataires sont dans la <a href="privacy/">politique de confidentialité</a>.</p>
+      </details>
+      <details>
+        <summary>Dans quelles langues StockMe est-elle disponible&nbsp;?</summary>
+        <p>En français, anglais, espagnol, italien, allemand et portugais.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="aide">
+  <div class="wrap">
+    <div class="head reveal"><h2>Besoin d'aide&nbsp;?</h2></div>
+    <div class="help reveal">
+      <p>Écris-moi à <a href="mailto:abdelhafid.younes@gmail.com?subject=Support%20StockMe">abdelhafid.younes@gmail.com</a>. Je réponds sous 48&nbsp;heures ouvrées.</p>
+      <p>Pour aller plus vite, précise ta version d'iOS, ton modèle d'iPhone ou d'iPad et ce que tu faisais au moment du problème. Pour un import, indique le site de l'annonce.</p>
+      <p>StockMe est développée par Abdelhafid Younes, développeur indépendant, en France.</p>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap reveal">
+    <img src="assets/icon.png" alt="Icône de StockMe" width="84" height="84" loading="lazy">
+    <h2>Ton stock <span class="grad">commence ici.</span></h2>
+    <p>Ajoute ton premier article en moins d'une minute, sans créer de compte.</p>
+    <a class="btn" href="https://apps.apple.com/fr/app/stockme-gestion-de-stock/id6782598173">Télécharger sur l'App&nbsp;Store</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="privacy/">Politique de confidentialité</a>
+    <a href="mailto:abdelhafid.younes@gmail.com">Contact</a>
+    <span class="sp"></span>
+    <span>© 2026 Abdelhafid Younes</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Démonstration vivante : mêmes statuts, onglets et action rapide que l'app.
+  var labels={stock:"En stock",pub:"Publié",ship:"Envoyé",sold:"Vendu"};
+  // Mêmes icônes que l'app (Material « sell », « campaign », « check »).
+  var IC={
+    sell:'<svg class="ic-sell" viewBox="0 0 24 24"><path d="M21.41 11.41l-8.83-8.83c-.37-.37-.88-.58-1.41-.58H4c-1.1 0-2 .9-2 2v7.17c0 .53.21 1.04.59 1.41l8.83 8.83c.78.78 2.05.78 2.83 0l7.17-7.17c.78-.78.78-2.04-.01-2.83zM6.5 8C5.67 8 5 7.33 5 6.5S5.67 5 6.5 5 8 5.67 8 6.5 7.33 8 6.5 8z"/></svg>',
+    pub:'<svg class="ic-pub" viewBox="0 0 24 24"><path d="M18 11v2h4v-2h-4zm-2 6.61c.96.71 2.21 1.65 3.2 2.39.4-.53.8-1.07 1.2-1.6-.99-.74-2.24-1.68-3.2-2.4-.4.54-.8 1.08-1.2 1.61zM20.4 5.6c-.4-.53-.8-1.07-1.2-1.6-.99.74-2.24 1.68-3.2 2.4.4.53.8 1.07 1.2 1.6.96-.72 2.21-1.65 3.2-2.4zM4 9c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2h1v4h2v-4h1l5 3V6L8 9H4zm11.5 3c0-1.33-.58-2.53-1.5-3.35v6.69c.92-.81 1.5-2.01 1.5-3.34z"/></svg>',
+    done:'<svg class="ic-done" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.42L9 19 21 7l-1.41-1.41z"/></svg>'
+  };
+  var next={stock:["pub","Publier",IC.pub],pub:["sold","Vendu",IC.sell],ship:["sold","Vendu",IC.sell]};
+  var items=[
+    {n:"Clavier mécanique",m:"Informatique · Leboncoin",p:65,s:"pub",l:"Boîte A1",img:"assets/item-keyboard.jpg"},
+    {n:"Veste en jean vintage",m:"Vêtements · Vinted",p:35,s:"stock",l:"Dressing",img:"assets/item-jacket.jpg"},
+    {n:"Lampe de bureau",m:"Maison · Leboncoin",p:30,s:"pub",l:"Étagère atelier",img:"assets/item-lamp.jpg"},
+    {n:"Écouteurs sans fil",m:"Audio · eBay",p:80,s:"sold",l:"Boîte A1",img:"assets/item-airpods.jpg"},
+    {n:"Console portable",m:"Jeux vidéo · Leboncoin",p:120,s:"ship",l:"Boîte A2",img:""}
+  ];
+  var filter="all", tabs=document.getElementById("tabs"), cards=document.getElementById("cards"),
+      count=document.getElementById("count"), toast=document.getElementById("toast"), toastText=document.getElementById("toastText"), timer;
+  var euro=new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR"});
+  function esc(t){return t.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function render(){
+    var counts={all:items.length};
+    items.forEach(function(i){counts[i.s]=(counts[i.s]||0)+1});
+    var keys=["all","stock","pub","ship","sold"].filter(function(k){return k==="all"||counts[k]||k===filter});
+    tabs.innerHTML=keys.map(function(k){
+      return '<button type="button" aria-pressed="'+(k===filter)+'" data-k="'+k+'">'+(k==="all"?"Tous":labels[k])+'<span>'+(counts[k]||0)+'</span></button>';
+    }).join("");
+    var shown=items.filter(function(i){return filter==="all"||i.s===filter});
+    count.textContent=shown.length+" article"+(shown.length>1?"s":"");
+    cards.innerHTML=shown.slice(0,4).map(function(i){
+      var idx=items.indexOf(i), nx=next[i.s];
+      return '<div class="card">'+(i.img?'<img src="'+i.img+'" alt="">':'<div class="ph" aria-hidden="true">'+esc(i.n.split(" ").map(function(w){return w[0]}).slice(0,2).join("").toUpperCase())+'</div>')+
+        '<div class="tx"><b>'+esc(i.n)+'</b><small>'+esc(i.m)+'</small><div class="row"><span class="price">'+euro.format(i.p)+'</span><span class="pill s-'+i.s+'">'+labels[i.s]+'</span></div><small>1 unité · '+esc(i.l)+'</small></div>'+
+        (nx?'<button class="act" type="button" data-i="'+idx+'" aria-label="'+esc(nx[1]+" : "+i.n)+'"><i aria-hidden="true">'+nx[2]+'</i>'+nx[1]+'</button>':'<button class="act" type="button" disabled aria-label="Déjà vendu"><i aria-hidden="true">'+IC.done+'</i>Vendu</button>')+
+      '</div>';
+    }).join("");
+  }
+  tabs.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;filter=b.dataset.k;render()});
+  cards.addEventListener("click",function(e){
+    var b=e.target.closest("button[data-i]");if(!b)return;
+    var it=items[+b.dataset.i], nx=next[it.s]; it.s=nx[0];
+    toastText.textContent="« "+it.n+" » → "+labels[it.s];
+    toast.classList.add("show"); clearTimeout(timer); timer=setTimeout(function(){toast.classList.remove("show")},2600);
+    render();
+  });
+  render();
+
+  var els=document.querySelectorAll(".reveal");
+  if(!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches){
+    els.forEach(function(e){e.classList.add("in")}); return;
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+  },{threshold:.12});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>
