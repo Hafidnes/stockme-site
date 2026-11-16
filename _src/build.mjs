@@ -39,6 +39,8 @@ const feat = (f) => `      <div class="feat reveal">
         <p>${f.text}</p>
       </div>`;
 const li = ([b, t]) => `        <li><span><b>${b}</b> ${t}</span></li>`;
+const tablet = (r, l, name, alt) =>
+  `<div class="tablet"><picture><source srcset="${r}assets/shots/${l}/ipad-${name}-sombre.jpg" media="(prefers-color-scheme: dark)"><img src="${r}assets/shots/${l}/ipad-${name}-clair.jpg" alt="${alt}" loading="lazy" width="744" height="1133"></picture></div>`;
 const shot = (r, l, name, alt) =>
   `<div class="device"><picture><source srcset="${r}assets/shots/${l}/${name}-sombre.jpg" media="(prefers-color-scheme: dark)"><img src="${r}assets/shots/${l}/${name}-clair.jpg" alt="${alt}" loading="lazy" width="603" height="1311"></picture></div>`;
 
@@ -175,7 +177,25 @@ ${t.add.items.map(li).join('\n')}
   </div>
 </section>
 
-<section id="vie-privee" class="tint">
+<section id="ipad" class="tint">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2>${t.ipad.h2}</h2>
+      <p>${t.ipad.p}</p>
+    </div>
+    <div class="ipad-duo">
+      <div class="tablets reveal">
+        ${tablet(r, l, 'stock', t.ipad.altStock)}
+        ${tablet(r, l, 'finance', t.ipad.altFinance)}
+      </div>
+      <ul class="list reveal">
+${t.ipad.items.map(li).join('\n')}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="vie-privee">
   <div class="wrap">
     <div class="head reveal">
       <h2>${t.privacy.h2}</h2>
@@ -187,7 +207,7 @@ ${t.privacy.items.map(feat).join('\n')}
   </div>
 </section>
 
-<section id="pro">
+<section id="pro" class="tint">
   <div class="wrap">
     <div class="head reveal">
       <h2>${t.plans.h2}</h2>
@@ -212,7 +232,7 @@ ${t.plans.proItems.map((x) => `          <li>${x}</li>`).join('\n')}
   </div>
 </section>
 
-<section id="questions" class="tint">
+<section id="questions">
   <div class="wrap">
     <div class="head reveal"><h2>${t.faq.h2}</h2></div>
     <div class="faq reveal">
@@ -224,7 +244,7 @@ ${t.faq.items.map(([q, a]) => `      <details>
   </div>
 </section>
 
-<section id="aide">
+<section id="aide" class="tint">
   <div class="wrap">
     <div class="head reveal"><h2>${t.help.h2}</h2></div>
     <div class="help reveal">

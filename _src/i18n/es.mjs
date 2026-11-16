@@ -77,6 +77,30 @@ export default {
       ['Borrador guardado.', 'Si sales de la pantalla, lo que escribiste te espera al volver.'],
     ],
   },
+  ipad: {
+    "h2": "En el iPad, todo cabe en una pantalla.",
+    p: "StockMe aprovecha la pantalla grande en lugar de ampliar la versión de iPhone.",
+    altStock: "StockMe en iPad: la tabla del inventario a la izquierda y los detalles del teclado mecánico a la derecha",
+    altFinance: "StockMe en iPad: las cifras de Finanzas a la izquierda y las ventas registradas a la derecha",
+    items: [
+      [
+        "Lista y detalles uno al lado del otro.",
+        "Toca un artículo y sus detalles se abren a la derecha, sin salir de la lista."
+      ],
+      [
+        "Una tabla clara.",
+        "Ubicación, estado y precio en columnas cuando hay espacio."
+      ],
+      [
+        "Finanzas en dos paneles.",
+        "Las cifras y el gráfico a un lado, las ventas registradas al otro."
+      ],
+      [
+        "Añadir con revisión.",
+        "La entrada a la izquierda y el resumen del artículo a la derecha antes de añadir."
+      ]
+    ]
+  },
   privacy: {
     h2: 'Tu inventario es tuyo.',
     p: 'Sin cuenta que crear, sin publicidad, sin servidor de inventario.',

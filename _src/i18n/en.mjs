@@ -77,6 +77,30 @@ export default {
       ['Drafts are kept.', 'If you leave the screen, your entry is waiting when you come back.'],
     ],
   },
+  ipad: {
+    "h2": "On iPad, everything fits on one screen.",
+    p: "StockMe makes the most of the larger display instead of stretching the iPhone version.",
+    altStock: "StockMe on iPad: the inventory table on the left, the mechanical keyboard’s details on the right",
+    altFinance: "StockMe on iPad: Finances figures on the left, recorded sales on the right",
+    items: [
+      [
+        "List and details side by side.",
+        "Tap an item and its details open on the right, without leaving the list."
+      ],
+      [
+        "A clear table.",
+        "Location, status and price in columns whenever there’s room."
+      ],
+      [
+        "Finances in two panes.",
+        "Figures and chart on one side, recorded sales on the other."
+      ],
+      [
+        "Add with a review.",
+        "Entry on the left, a summary of the item on the right before adding."
+      ]
+    ]
+  },
   privacy: {
     h2: 'Your stock stays yours.',
     p: 'No account to create, no ads, no inventory server.',

@@ -196,3 +196,13 @@
   @media (max-width:900px){ nav details.lang{margin-left:auto} nav details.lang + .btn{margin-left:0} }
   /* Sur un téléphone, la barre garde le logo et la langue ; le grand bouton de téléchargement suit juste en dessous. */
   @media (max-width:480px){ nav .btn.small{display:none} }
+
+  /* Section iPad : captures dans un cadre de tablette, sans îlot (réservé à l iPhone). */
+  .ipad-duo{display:grid;grid-template-columns:1.35fr 1fr;gap:3rem;align-items:center}
+  .tablets{display:flex;gap:1.4rem;align-items:flex-end;justify-content:center}
+  .tablet{position:relative;flex:1 1 0;max-width:20rem;container-type:inline-size}
+  /* L arrondi masque aussi la poignée de fenêtre d iPadOS dans le coin. */
+  .tablet img{width:100%;height:auto;border-radius:6.5cqw;box-shadow:0 0 0 3.2cqw #0d1117,0 0 0 3.6cqw #39414d,var(--shadow)}
+  .tablets .tablet:last-child{transform:translateY(-1.6rem)}
+  .ipad-duo .list{margin:0}
+  @media (max-width:900px){ .ipad-duo{grid-template-columns:1fr;gap:2.5rem} }

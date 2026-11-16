@@ -223,6 +223,16 @@
   /* Sur un téléphone, la barre garde le logo et la langue ; le grand bouton de téléchargement suit juste en dessous. */
   @media (max-width:480px){ nav .btn.small{display:none} }
 
+  /* Section iPad : captures dans un cadre de tablette, sans îlot (réservé à l iPhone). */
+  .ipad-duo{display:grid;grid-template-columns:1.35fr 1fr;gap:3rem;align-items:center}
+  .tablets{display:flex;gap:1.4rem;align-items:flex-end;justify-content:center}
+  .tablet{position:relative;flex:1 1 0;max-width:20rem;container-type:inline-size}
+  /* L arrondi masque aussi la poignée de fenêtre d iPadOS dans le coin. */
+  .tablet img{width:100%;height:auto;border-radius:6.5cqw;box-shadow:0 0 0 3.2cqw #0d1117,0 0 0 3.6cqw #39414d,var(--shadow)}
+  .tablets .tablet:last-child{transform:translateY(-1.6rem)}
+  .ipad-duo .list{margin:0}
+  @media (max-width:900px){ .ipad-duo{grid-template-columns:1fr;gap:2.5rem} }
+
 </style>
 </head>
 <body>
@@ -358,7 +368,28 @@
   </div>
 </section>
 
-<section id="vie-privee" class="tint">
+<section id="ipad" class="tint">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2>Su iPad, tutto sta in un solo schermo.</h2>
+      <p>StockMe sfrutta lo schermo grande invece di ingrandire la versione per iPhone.</p>
+    </div>
+    <div class="ipad-duo">
+      <div class="tablets reveal">
+        <div class="tablet"><picture><source srcset="../assets/shots/it/ipad-stock-sombre.jpg" media="(prefers-color-scheme: dark)"><img src="../assets/shots/it/ipad-stock-clair.jpg" alt="StockMe su iPad: la tabella dell’inventario a sinistra, i dettagli della tastiera meccanica a destra" loading="lazy" width="744" height="1133"></picture></div>
+        <div class="tablet"><picture><source srcset="../assets/shots/it/ipad-finance-sombre.jpg" media="(prefers-color-scheme: dark)"><img src="../assets/shots/it/ipad-finance-clair.jpg" alt="StockMe su iPad: i dati di Finanze a sinistra, le vendite registrate a destra" loading="lazy" width="744" height="1133"></picture></div>
+      </div>
+      <ul class="list reveal">
+        <li><span><b>Elenco e dettagli affiancati.</b> Tocca un articolo: i dettagli si aprono a destra, senza lasciare l’elenco.</span></li>
+        <li><span><b>Una tabella chiara.</b> Posizione, stato e prezzo in colonne quando c’è spazio.</span></li>
+        <li><span><b>Finanze su due pannelli.</b> Dati e grafico da un lato, vendite registrate dall’altro.</span></li>
+        <li><span><b>Aggiungi con verifica.</b> L’inserimento a sinistra, il riepilogo dell’articolo a destra prima di aggiungere.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="vie-privee">
   <div class="wrap">
     <div class="head reveal">
       <h2>Il tuo inventario resta tuo.</h2>
@@ -384,7 +415,7 @@
   </div>
 </section>
 
-<section id="pro">
+<section id="pro" class="tint">
   <div class="wrap">
     <div class="head reveal">
       <h2>Gratis per iniziare. Un solo acquisto per andare oltre.</h2>
@@ -417,7 +448,7 @@
   </div>
 </section>
 
-<section id="questions" class="tint">
+<section id="questions">
   <div class="wrap">
     <div class="head reveal"><h2>Domande frequenti</h2></div>
     <div class="faq reveal">
@@ -457,7 +488,7 @@
   </div>
 </section>
 
-<section id="aide">
+<section id="aide" class="tint">
   <div class="wrap">
     <div class="head reveal"><h2>Serve aiuto?</h2></div>
     <div class="help reveal">

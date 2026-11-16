@@ -78,6 +78,30 @@ export default {
       ['Un brouillon gardé.', 'Si tu quittes l’écran, ta saisie t’attend au retour.'],
     ],
   },
+  ipad: {
+    "h2": "Sur iPad, tout tient sur un écran.",
+    p: "StockMe tire parti du grand écran au lieu d’agrandir la version iPhone.",
+    altStock: "StockMe sur iPad : le tableau du stock à gauche, la fiche du clavier mécanique à droite",
+    altFinance: "StockMe sur iPad : les chiffres de Finance à gauche, les ventes enregistrées à droite",
+    items: [
+      [
+        "La liste et la fiche côte à côte.",
+        "Touche un article&nbsp;: sa fiche s’ouvre à droite, sans quitter la liste."
+      ],
+      [
+        "Un tableau lisible.",
+        "Emplacement, statut et prix en colonnes dès que la place le permet."
+      ],
+      [
+        "Finance en deux volets.",
+        "Les chiffres et le graphique d’un côté, les ventes enregistrées de l’autre."
+      ],
+      [
+        "Ajouter avec vérification.",
+        "La saisie à gauche, le résumé de l’article à droite avant d’ajouter."
+      ]
+    ]
+  },
   privacy: {
     h2: 'Ton stock reste à toi.',
     p: 'Pas de compte à créer, pas de publicité, pas de serveur d’inventaire.',

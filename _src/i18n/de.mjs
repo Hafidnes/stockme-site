@@ -77,6 +77,30 @@ export default {
       ['Entwurf bleibt erhalten.', 'Verlässt du den Bildschirm, wartet deine Eingabe auf dich.'],
     ],
   },
+  ipad: {
+    "h2": "Auf dem iPad passt alles auf einen Bildschirm.",
+    p: "StockMe nutzt den großen Bildschirm, statt die iPhone-Version einfach zu vergrößern.",
+    altStock: "StockMe auf dem iPad: links die Bestandstabelle, rechts die Details der mechanischen Tastatur",
+    altFinance: "StockMe auf dem iPad: links die Zahlen unter „Finanzen“, rechts die erfassten Verkäufe",
+    items: [
+      [
+        "Liste und Details nebeneinander.",
+        "Tippe auf einen Artikel: Seine Details öffnen sich rechts, ohne die Liste zu verlassen."
+      ],
+      [
+        "Eine übersichtliche Tabelle.",
+        "Lagerort, Status und Preis in Spalten, sobald genug Platz ist."
+      ],
+      [
+        "Finanzen in zwei Bereichen.",
+        "Zahlen und Diagramm auf der einen, erfasste Verkäufe auf der anderen Seite."
+      ],
+      [
+        "Hinzufügen mit Prüfung.",
+        "Links die Eingabe, rechts die Zusammenfassung des Artikels vor dem Hinzufügen."
+      ]
+    ]
+  },
   privacy: {
     h2: 'Dein Bestand bleibt deiner.',
     p: 'Kein Konto, keine Werbung, kein Bestandsserver.',
