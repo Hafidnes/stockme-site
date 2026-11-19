@@ -39,10 +39,15 @@ const feat = (f) => `      <div class="feat reveal">
         <p>${f.text}</p>
       </div>`;
 const li = ([b, t]) => `        <li><span><b>${b}</b> ${t}</span></li>`;
-const tablet = (r, l, name, alt) =>
-  `<div class="tablet"><picture><source srcset="${r}assets/shots/${l}/ipad-${name}-sombre.jpg" media="(prefers-color-scheme: dark)"><img src="${r}assets/shots/${l}/ipad-${name}-clair.jpg" alt="${alt}" loading="lazy" width="744" height="1133"></picture></div>`;
-const shot = (r, l, name, alt) =>
-  `<div class="device"><picture><source srcset="${r}assets/shots/${l}/${name}-sombre.jpg" media="(prefers-color-scheme: dark)"><img src="${r}assets/shots/${l}/${name}-clair.jpg" alt="${alt}" loading="lazy" width="603" height="1311"></picture></div>`;
+// Captures 1.1.12 : la version sombre n'existe que pour le stock ; ailleurs, la capture claire
+// sert dans les deux thèmes plutôt qu'une capture sombre de l'ancienne interface.
+const DARK = new Set(['stock', 'ipad-stock']);
+const picture = (r, l, file, alt, w, h) => {
+  const dark = DARK.has(file) ? `<source srcset="${r}assets/shots/${l}/${file}-sombre.jpg" media="(prefers-color-scheme: dark)">` : '';
+  return `<picture>${dark}<img src="${r}assets/shots/${l}/${file}-clair.jpg" alt="${alt}" loading="lazy" width="${w}" height="${h}"></picture>`;
+};
+const tablet = (r, l, name, alt) => `<div class="tablet">${picture(r, l, `ipad-${name}`, alt, 744, 1133)}</div>`;
+const shot = (r, l, name, alt) => `<div class="device">${picture(r, l, name, alt, 603, 1311)}</div>`;
 
 function page(l) {
   const t = dicts[l];
@@ -89,6 +94,7 @@ ${css}
     <a class="brand" href="#top"><img src="${r}assets/icon.png" alt="" width="32" height="32">StockMe</a>
     <div class="links">
       <a href="#fonctions">${t.nav.features}</a>
+      <a href="#ajouter">${t.nav.add}</a>
       <a href="#ventes">${t.nav.sales}</a>
       <a href="#pro">StockMe Pro</a>
       <a href="#questions">${t.nav.faq}</a>
@@ -124,7 +130,7 @@ ${css}
           <div class="count" id="count" aria-live="polite"></div>
           <div class="cards" id="cards"></div>
         </div>
-        <div class="toast" id="toast" role="status"><span id="toastText"></span><b>${t.demo.undo}</b></div>
+        <div class="toast" id="toast" role="status"><span id="toastText"></span><button type="button" id="undo">${t.demo.undo}</button></div>
       </div>
       <p class="hint">${t.demo.hint}</p>
     </div>
@@ -145,24 +151,8 @@ ${t.features.items.map(feat).join('\n')}
   </div>
 </section>
 
-<section id="ventes" class="tint">
+<section id="ajouter" class="tint">
   <div class="wrap duo">
-    <div class="shots reveal">
-      ${shot(r, l, 'finance', t.alt.finance)}
-      ${shot(r, l, 'stock', t.alt.stock)}
-    </div>
-    <div class="reveal">
-      <h2>${t.sales.h2}</h2>
-      <p style="color:var(--ink-2);font-size:1.08rem;margin:0">${t.sales.p}</p>
-      <ul class="list">
-${t.sales.items.map(li).join('\n')}
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section id="ajouter">
-  <div class="wrap duo flip">
     <div class="reveal">
       <h2>${t.add.h2}</h2>
       <p style="color:var(--ink-2);font-size:1.08rem;margin:0">${t.add.p}</p>
@@ -171,13 +161,44 @@ ${t.add.items.map(li).join('\n')}
       </ul>
     </div>
     <div class="shots reveal">
+      ${shot(r, l, 'annonce', t.alt.listing)}
       ${shot(r, l, 'ajouter', t.alt.add)}
+    </div>
+  </div>
+</section>
+
+<section id="stock">
+  <div class="wrap duo flip">
+    <div class="reveal">
+      <h2>${t.stock.h2}</h2>
+      <p style="color:var(--ink-2);font-size:1.08rem;margin:0">${t.stock.p}</p>
+      <ul class="list">
+${t.stock.items.map(li).join('\n')}
+      </ul>
+    </div>
+    <div class="shots reveal">
+      ${shot(r, l, 'stock', t.alt.stock)}
       ${shot(r, l, 'fiche', t.alt.item)}
     </div>
   </div>
 </section>
 
-<section id="ipad" class="tint">
+<section id="ventes" class="tint">
+  <div class="wrap duo">
+    <div class="reveal">
+      <h2>${t.sales.h2}</h2>
+      <p style="color:var(--ink-2);font-size:1.08rem;margin:0">${t.sales.p}</p>
+      <ul class="list">
+${t.sales.items.map(li).join('\n')}
+      </ul>
+    </div>
+    <div class="shots solo reveal">
+      ${shot(r, l, 'finance', t.alt.finance)}
+    </div>
+  </div>
+</section>
+
+<section id="ipad">
   <div class="wrap">
     <div class="head reveal">
       <h2>${t.ipad.h2}</h2>
@@ -195,7 +216,7 @@ ${t.ipad.items.map(li).join('\n')}
   </div>
 </section>
 
-<section id="vie-privee">
+<section id="vie-privee" class="tint">
   <div class="wrap">
     <div class="head reveal">
       <h2>${t.privacy.h2}</h2>
@@ -207,7 +228,7 @@ ${t.privacy.items.map(feat).join('\n')}
   </div>
 </section>
 
-<section id="pro" class="tint">
+<section id="pro">
   <div class="wrap">
     <div class="head reveal">
       <h2>${t.plans.h2}</h2>
@@ -232,7 +253,7 @@ ${t.plans.proItems.map((x) => `          <li>${x}</li>`).join('\n')}
   </div>
 </section>
 
-<section id="questions">
+<section id="questions" class="tint">
   <div class="wrap">
     <div class="head reveal"><h2>${t.faq.h2}</h2></div>
     <div class="faq reveal">
@@ -244,7 +265,7 @@ ${t.faq.items.map(([q, a]) => `      <details>
   </div>
 </section>
 
-<section id="aide" class="tint">
+<section id="aide">
   <div class="wrap">
     <div class="head reveal"><h2>${t.help.h2}</h2></div>
     <div class="help reveal">
@@ -253,7 +274,7 @@ ${t.help.ps.map((p) => `      <p>${p}</p>`).join('\n')}
   </div>
 </section>
 
-<section class="closing">
+<section class="closing tint">
   <div class="wrap reveal">
     <img src="${r}assets/icon.png" alt="${t.iconAlt}" width="84" height="84" loading="lazy">
     <h2>${t.closing.h2a} <span class="grad">${t.closing.h2b}</span></h2>
@@ -277,44 +298,114 @@ ${t.help.ps.map((p) => `      <p>${p}</p>`).join('\n')}
 <script>
 (function(){
   var T=${JSON.stringify(demo)};
-  // Démonstration vivante : mêmes statuts, onglets et action rapide que l'app.
+  // Démonstration vivante, sur le modèle de la liste Stock de l'app 1.1.12 : onglet « Actifs »
+  // par défaut, vignette de statut, marge et « En ligne depuis » sur les cartes, glissement vers
+  // la gauche pour l'étape suivante (utils/swipe-steps.ts), changement annulable.
   var labels=T.labels;
-  // Mêmes icônes que l'app (Material « sell », « campaign », « check »).
-  var IC={
-    sell:'<svg class="ic-sell" viewBox="0 0 24 24"><path d="M21.41 11.41l-8.83-8.83c-.37-.37-.88-.58-1.41-.58H4c-1.1 0-2 .9-2 2v7.17c0 .53.21 1.04.59 1.41l8.83 8.83c.78.78 2.05.78 2.83 0l7.17-7.17c.78-.78.78-2.04-.01-2.83zM6.5 8C5.67 8 5 7.33 5 6.5S5.67 5 6.5 5 8 5.67 8 6.5 7.33 8 6.5 8z"/></svg>',
-    pub:'<svg class="ic-pub" viewBox="0 0 24 24"><path d="M18 11v2h4v-2h-4zm-2 6.61c.96.71 2.21 1.65 3.2 2.39.4-.53.8-1.07 1.2-1.6-.99-.74-2.24-1.68-3.2-2.4-.4.54-.8 1.08-1.2 1.61zM20.4 5.6c-.4-.53-.8-1.07-1.2-1.6-.99.74-2.24 1.68-3.2 2.4.4.53.8 1.07 1.2 1.6.96-.72 2.21-1.65 3.2-2.4zM4 9c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2h1v4h2v-4h1l5 3V6L8 9H4zm11.5 3c0-1.33-.58-2.53-1.5-3.35v6.69c.92-.81 1.5-2.01 1.5-3.34z"/></svg>',
-    done:'<svg class="ic-done" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.42L9 19 21 7l-1.41-1.41z"/></svg>'
+  // Icônes Material de l'app (inventory_2, campaign, local_shipping, sell, archive, trending_up).
+  var P={
+    stock:'M20 2H4c-1 0-2 .9-2 2v3.01c0 .72.43 1.34 1 1.69V20c0 1.1 1.1 2 2 2h14c.9 0 2-.9 2-2V8.7c.57-.35 1-.97 1-1.69V4c0-1.1-1-2-2-2zm-5 12H9v-2h6v2zm5-7H4V4l16-.02V7z',
+    pub:'M18 11v2h4v-2h-4zm-2 6.61c.96.71 2.21 1.65 3.2 2.39.4-.53.8-1.07 1.2-1.6-.99-.74-2.24-1.68-3.2-2.4-.4.54-.8 1.08-1.2 1.61zM20.4 5.6c-.4-.53-.8-1.07-1.2-1.6-.99.74-2.24 1.68-3.2 2.4.4.53.8 1.07 1.2 1.6.96-.72 2.21-1.65 3.2-2.4zM4 9c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2h1v4h2v-4h1l5 3V6L8 9H4zm11.5 3c0-1.33-.58-2.53-1.5-3.35v6.69c.92-.81 1.5-2.01 1.5-3.34z',
+    ship:'M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9l1.96 2.5H17V9.5h2.5zm-1.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z',
+    sold:'M21.41 11.41l-8.83-8.83c-.37-.37-.88-.58-1.41-.58H4c-1.1 0-2 .9-2 2v7.17c0 .53.21 1.04.59 1.41l8.83 8.83c.78.78 2.05.78 2.83 0l7.17-7.17c.78-.78.78-2.04-.01-2.83zM6.5 8C5.67 8 5 7.33 5 6.5S5.67 5 6.5 5 8 5.67 8 6.5 7.33 8 6.5 8z',
+    arch:'M20.54 5.23l-1.39-1.68C18.88 3.21 18.47 3 18 3H6c-.47 0-.88.21-1.16.55L3.46 5.23C3.17 5.57 3 6.02 3 6.5V19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6.5c0-.48-.17-.93-.46-1.27zM12 17.5L6.5 12H10v-2h4v2h3.5L12 17.5zM5.12 5l.81-1h12l.94 1H5.12z',
+    up:'M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z'
   };
-  var next={stock:["pub",T.publish,IC.pub],pub:["sold",T.sold,IC.sell],ship:["sold",T.sold,IC.sell]};
-  var items=T.items.map(function(i){return {n:i[0],m:i[1],p:i[2],s:i[3],l:i[4],img:i[5]?T.root+"assets/item-"+i[5]+".jpg":""}});
-  var filter="all", tabs=document.getElementById("tabs"), cards=document.getElementById("cards"),
-      count=document.getElementById("count"), toast=document.getElementById("toast"), toastText=document.getElementById("toastText"), timer;
+  function ic(k){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+P[k]+'"/></svg>'}
+  // Étapes proposées au glissement, la principale en premier (comme getSwipeSteps).
+  var steps={stock:["pub","arch"],pub:["ship","sold","arch"],ship:["sold","arch"],sold:["arch"],arch:[]};
+  var active=["stock","pub","ship"];
+  var items=T.items.map(function(i){return {n:i[0],m:i[1],p:i[2],s:i[3],l:i[4],img:i[5]?T.root+"assets/item-"+i[5]+".jpg":"",g:i[6],d:i[7]}});
+  var filter="active", openRow=-1, undo=null, tabs=document.getElementById("tabs"), cards=document.getElementById("cards"),
+      count=document.getElementById("count"), toast=document.getElementById("toast"), toastText=document.getElementById("toastText"),
+      undoBtn=document.getElementById("undo"), timer;
   var euro=new Intl.NumberFormat(T.locale,{style:"currency",currency:"EUR"});
   function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function shown(k){return items.filter(function(i){return k==="all"||(k==="active"?active.indexOf(i.s)>=0:i.s===k)})}
   function render(){
-    var counts={all:items.length};
-    items.forEach(function(i){counts[i.s]=(counts[i.s]||0)+1});
-    var keys=["all","stock","pub","ship","sold"].filter(function(k){return k==="all"||counts[k]||k===filter});
+    var keys=["active","all","stock","pub","ship","sold","arch"].filter(function(k){return k==="active"||k==="all"||shown(k).length||k===filter});
     tabs.innerHTML=keys.map(function(k){
-      return '<button type="button" aria-pressed="'+(k===filter)+'" data-k="'+k+'">'+(k==="all"?T.all:labels[k])+'<span>'+(counts[k]||0)+'</span></button>';
+      return '<button type="button" aria-pressed="'+(k===filter)+'" data-k="'+k+'">'+(k==="active"?T.active:k==="all"?T.all:labels[k])+'<span>'+shown(k).length+'</span></button>';
     }).join("");
-    var shown=items.filter(function(i){return filter==="all"||i.s===filter});
-    count.textContent=shown.length+" "+(shown.length===1?T.article:T.articles);
-    cards.innerHTML=shown.slice(0,4).map(function(i){
-      var idx=items.indexOf(i), nx=next[i.s];
-      return '<div class="card">'+(i.img?'<img src="'+i.img+'" alt="">':'<div class="ph" aria-hidden="true">'+esc(i.n.split(" ").map(function(w){return w[0]}).slice(0,2).join("").toUpperCase())+'</div>')+
-        '<div class="tx"><b>'+esc(i.n)+'</b><small>'+esc(i.m)+'</small><div class="row"><span class="price">'+euro.format(i.p)+'</span><span class="pill s-'+i.s+'">'+labels[i.s]+'</span></div><small>'+esc(T.unit)+' · '+esc(i.l)+'</small></div>'+
-        (nx?'<button class="act" type="button" data-i="'+idx+'" aria-label="'+esc(nx[1]+" : "+i.n)+'"><i aria-hidden="true">'+nx[2]+'</i>'+nx[1]+'</button>':'<button class="act" type="button" disabled aria-label="'+esc(T.alreadySold)+'"><i aria-hidden="true">'+IC.done+'</i>'+T.sold+'</button>')+
-      '</div>';
+    var list=shown(filter);
+    count.textContent=list.length+" "+(list.length===1?T.article:T.articles);
+    openRow=-1;
+    cards.innerHTML=list.slice(0,4).map(function(i){
+      var idx=items.indexOf(i), st=steps[i.s];
+      var acts=st.map(function(k){
+        return '<button type="button" class="a-'+k+'" data-i="'+idx+'" data-k="'+k+'" tabindex="-1">'+ic(k)+esc(T.steps[k])+'</button>';
+      }).join("");
+      var label=[i.n,i.m,labels[i.s],euro.format(i.p)].join(", ");
+      return '<div class="sw" data-i="'+idx+'"><div class="acts">'+acts+'</div>'+
+        '<div class="card"'+(st.length?' tabindex="0" role="button" aria-expanded="false" aria-label="'+esc(label)+'"':'')+'>'+
+        (i.img?'<img src="'+i.img+'" alt="">':'<div class="ph" aria-hidden="true">'+esc(i.n.split(" ").map(function(w){return w[0]}).slice(0,2).join("").toUpperCase())+'</div>')+
+        '<div class="tx"><b>'+esc(i.n)+'</b><small>'+esc(i.m)+'</small><div class="row"><span class="price">'+euro.format(i.p)+'</span>'+
+        (i.g?'<span class="gain">'+ic("up")+'+'+euro.format(i.g)+'</span>':'')+'</div>'+
+        '<small>'+esc(T.unit)+' · '+esc(i.l)+'</small>'+(i.s==="pub"&&i.d?'<small>'+esc(T.listed.replace("{n}",i.d))+'</small>':'')+'</div>'+
+        '<div class="tile t-'+i.s+'" aria-hidden="true">'+ic(i.s)+'<span>'+esc(labels[i.s])+'</span></div>'+
+      '</div></div>';
     }).join("");
   }
+  function rowOf(idx){return cards.querySelector('.sw[data-i="'+idx+'"]')}
+  function setOpen(idx,open){
+    if(open&&openRow>=0&&openRow!==idx)setOpen(openRow,false);
+    var sw=rowOf(idx);if(!sw)return;
+    var card=sw.querySelector(".card"), acts=sw.querySelector(".acts");
+    card.style.transition=""; sw.classList.toggle("on",open);
+    card.style.transform=open?"translateX("+(-acts.offsetWidth)+"px)":"";
+    card.setAttribute("aria-expanded",open);
+    acts.querySelectorAll("button").forEach(function(b){b.tabIndex=open?0:-1});
+    openRow=open?idx:(openRow===idx?-1:openRow);
+  }
+  function show(text){
+    toastText.textContent=text; toast.classList.add("show"); clearTimeout(timer);
+    timer=setTimeout(function(){toast.classList.remove("show");undo=null},4000);
+  }
   tabs.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;filter=b.dataset.k;render()});
+  // Glisser une carte avec le doigt ou la souris ; un toucher ou Entrée l'ouvre aussi.
+  var drag=null, moved=false;
+  cards.addEventListener("pointerdown",function(e){
+    var card=e.target.closest(".card[tabindex]");if(!card||e.button>0)return;
+    var sw=card.parentNode, idx=+sw.dataset.i;
+    drag={idx:idx,sw:sw,card:card,x:e.clientX,y:e.clientY,base:openRow===idx?-sw.querySelector(".acts").offsetWidth:0,on:false,tx:0};
+    moved=false;
+  });
+  cards.addEventListener("pointermove",function(e){
+    if(!drag)return;
+    var dx=e.clientX-drag.x, dy=e.clientY-drag.y;
+    if(!drag.on){ if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(dy))return;
+      drag.on=moved=true; if(openRow>=0&&openRow!==drag.idx)setOpen(openRow,false);
+      drag.sw.classList.add("on"); drag.card.style.transition="none";
+      try{drag.card.setPointerCapture(e.pointerId)}catch(err){} }
+    var w=drag.sw.querySelector(".acts").offsetWidth;
+    drag.tx=Math.max(-w-24,Math.min(0,drag.base+dx));
+    drag.card.style.transform="translateX("+drag.tx+"px)";
+  });
+  function end(){
+    if(!drag)return;
+    if(drag.on){var w=drag.sw.querySelector(".acts").offsetWidth;setOpen(drag.idx,drag.tx<-w/2)}
+    drag=null;
+  }
+  cards.addEventListener("pointerup",end); cards.addEventListener("pointercancel",end);
   cards.addEventListener("click",function(e){
-    var b=e.target.closest("button[data-i]");if(!b)return;
-    var it=items[+b.dataset.i], nx=next[it.s]; it.s=nx[0];
-    toastText.textContent=T.quote[0]+it.n+T.quote[1]+" → "+labels[it.s];
-    toast.classList.add("show"); clearTimeout(timer); timer=setTimeout(function(){toast.classList.remove("show")},2600);
-    render();
+    var b=e.target.closest(".acts button");
+    if(b){
+      var it=items[+b.dataset.i]; undo={i:+b.dataset.i,s:it.s}; it.s=b.dataset.k;
+      render(); show(T.quote[0]+it.n+T.quote[1]+" → "+labels[it.s]); return;
+    }
+    var card=e.target.closest(".card[tabindex]");
+    if(!card||moved){moved=false;return}
+    var idx=+card.parentNode.dataset.i; setOpen(idx,openRow!==idx);
+  });
+  cards.addEventListener("keydown",function(e){
+    var card=e.target.closest(".card[tabindex]");
+    if(!card||e.target!==card||(e.key!=="Enter"&&e.key!==" "))return;
+    e.preventDefault(); var idx=+card.parentNode.dataset.i; setOpen(idx,openRow!==idx);
+    if(openRow===idx)card.parentNode.querySelector(".acts button").focus();
+  });
+  undoBtn.addEventListener("click",function(){
+    if(!undo)return; items[undo.i].s=undo.s; undo=null;
+    toast.classList.remove("show"); render();
   });
   render();
 

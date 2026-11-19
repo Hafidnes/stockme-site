@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>StockMe — Bestandsverwaltung für Wiederverkäufer, auf iPhone und iPad</title>
-<meta name="description" content="Finde jeden Artikel, den du weiterverkaufst: Fotos, Lagerorte, Status und Verkäufe. Importiere deine Inserate von Vinted, Leboncoin oder eBay. Ohne Konto, deine Daten bleiben auf deinem Gerät.">
+<meta name="description" content="Füge deine Inserate von Vinted oder eBay mit einer Geste hinzu und finde jeden Artikel, den du weiterverkaufst: Fotos, Lagerorte, Status, Verkäufe und Gewinn. Ohne Konto, deine Daten bleiben auf deinem Gerät.">
 <link rel="canonical" href="https://hafidnes.github.io/stockme-site/de/">
 <link rel="alternate" hreflang="fr" href="https://hafidnes.github.io/stockme-site/">
 <link rel="alternate" hreflang="en" href="https://hafidnes.github.io/stockme-site/en/">
@@ -15,7 +15,7 @@
 <link rel="alternate" hreflang="pt" href="https://hafidnes.github.io/stockme-site/pt/">
 <link rel="alternate" hreflang="x-default" href="https://hafidnes.github.io/stockme-site/en/">
 <meta property="og:title" content="StockMe — Jeder Artikel an seinem Platz">
-<meta property="og:description" content="Dein Wiederverkaufsbestand im Griff: Lagerorte, importierte Inserate, Verkäufe und Gewinn. Ohne Konto.">
+<meta property="og:description" content="Dein Wiederverkaufsbestand im Griff: Inserate mit einer Geste hinzugefügt, Lagerorte, Verkäufe und Nettogewinn. Ohne Konto.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:url" content="https://hafidnes.github.io/stockme-site/de/">
@@ -80,7 +80,8 @@
   .app{position:absolute;inset:0;padding:15cqw 4.5cqw 4cqw;display:flex;flex-direction:column;gap:3cqw;font-size:4cqw;color:var(--ink)}
   .app .sb{position:absolute;top:4.6cqw;left:9cqw;font:650 4.2cqw/1 -apple-system,sans-serif}
   .app h4{margin:0;font-size:8.6cqw;letter-spacing:-.03em;font-weight:800}
-  .tabs{display:flex;gap:1.8cqw;overflow:hidden}
+  .tabs{display:flex;gap:1.8cqw;overflow-x:auto;scrollbar-width:none;margin:0 -4.5cqw;padding:0 4.5cqw}
+  .tabs::-webkit-scrollbar{display:none}
   .tabs button{flex:0 0 auto;border:0;cursor:pointer;border-radius:999px;padding:1.9cqw 3.2cqw;background:var(--card);color:var(--ink);
     font:700 3.5cqw/1 -apple-system,sans-serif;display:flex;gap:1.4cqw;align-items:center;box-shadow:0 1px 0 var(--line)}
   .tabs button span{color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
@@ -88,32 +89,39 @@
   .tabs button[aria-pressed="true"] span{color:var(--bg)}
   .count{font-size:3.3cqw;color:var(--muted);font-weight:600}
   .cards{display:flex;flex-direction:column;gap:2.4cqw;min-height:0;flex:1}
-  .card{display:flex;align-items:center;gap:2.6cqw;background:var(--card);border-radius:5cqw;padding:2.4cqw;box-shadow:0 4px 14px -8px rgba(15,23,42,.25);
-    transition:opacity .35s ease, transform .35s ease}
-  .card.out{opacity:0;transform:translateX(-12px)}
+  /* Une carte et, dessous, les étapes révélées par le glissement (comme dans l'app). */
+  .sw{position:relative;flex:0 0 auto;border-radius:5cqw;overflow:hidden;box-shadow:0 4px 14px -8px rgba(15,23,42,.25)}
+  .acts{position:absolute;inset:0 0 0 auto;display:flex;gap:1.2cqw;padding-left:1.6cqw;visibility:hidden}
+  .sw.on .acts{visibility:visible}
+  .acts button{width:14.5cqw;border:0;border-radius:4cqw;color:#fff;cursor:pointer;padding:1cqw;
+    font:700 2.6cqw/1.15 -apple-system,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1cqw}
+  .acts svg{width:5.4cqw;height:5.4cqw;fill:currentColor}
+  .a-pub{background:var(--warn)} .a-ship{background:var(--ship)} .a-sold{background:var(--accent)} .a-arch{background:var(--muted)}
+  @media (prefers-color-scheme: dark){ .acts button{color:#000} }
+  .card{position:relative;z-index:1;display:flex;align-items:center;gap:2.6cqw;background:var(--card);border-radius:5cqw;padding:2.4cqw;
+    transition:transform .3s ease;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+  .card[tabindex]{cursor:grab}
+  .card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   .card img,.card .ph{width:15cqw;height:15cqw;border-radius:3.4cqw;object-fit:cover;flex:0 0 auto;background:var(--soft);
-    display:grid;place-items:center;font-weight:800;font-size:4cqw}
+    display:grid;place-items:center;font-weight:800;font-size:4cqw;-webkit-user-drag:none;pointer-events:none}
   .card .tx{flex:1;min-width:0}
   .card b{display:block;font-size:3.9cqw;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .card small{display:block;color:var(--muted);font-size:3cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .card .row{display:flex;align-items:center;gap:1.6cqw;margin-top:1cqw}
+  .card .row{display:flex;align-items:center;gap:1.6cqw;margin-top:.6cqw}
   .card .price{font-weight:750;font-size:3.6cqw;font-variant-numeric:tabular-nums}
-  .pill{font-size:2.8cqw;font-weight:750;border-radius:999px;padding:.6cqw 2cqw}
-  .s-stock{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
-  .s-pub{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent)}
-  .s-ship{color:var(--ship);background:color-mix(in srgb,var(--ship) 16%,transparent)}
-  .s-sold{color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
-  .act{flex:0 0 17cqw;border:0;border-radius:3.6cqw;background:var(--soft);color:var(--ink);cursor:pointer;padding:2cqw 1cqw;
-    font:700 2.9cqw/1.15 -apple-system,sans-serif;display:flex;flex-direction:column;align-items:center;gap:1cqw}
-  .act i{font-style:normal;line-height:1;display:block}
-  .act svg{width:5.4cqw;height:5.4cqw;display:block;margin:0 auto .8cqw;fill:currentColor}
-  .ic-sell{color:var(--ok)} .ic-pub{color:var(--accent)} .ic-done{color:var(--muted, #7a8597)}
-  .act:disabled{opacity:.45;cursor:default}
-  .toast{position:absolute;left:4.5cqw;right:4.5cqw;bottom:4cqw;background:var(--card);border:1px solid var(--line);border-radius:4cqw;
-    padding:3cqw 4cqw;font-size:3.4cqw;display:flex;justify-content:space-between;gap:2cqw;box-shadow:var(--shadow);
+  .gain{display:flex;align-items:center;gap:.6cqw;color:var(--ok);font-weight:700;font-size:3.1cqw;font-variant-numeric:tabular-nums}
+  .gain svg{width:3.4cqw;height:3.4cqw;fill:currentColor}
+  /* Vignette de statut, à la couleur du statut. */
+  .tile{flex:0 0 18cqw;align-self:stretch;border-radius:3.6cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1cqw;
+    font:700 2.7cqw/1.15 -apple-system,sans-serif;text-align:center;padding:1.4cqw .8cqw;background:color-mix(in srgb,currentColor 11%,transparent)}
+  .tile svg{width:5.2cqw;height:5.2cqw;fill:currentColor}
+  .t-stock{color:var(--ok)} .t-pub{color:var(--warn)} .t-ship{color:var(--ship)} .t-sold{color:var(--accent)} .t-arch{color:var(--muted)}
+  .toast{position:absolute;left:4.5cqw;right:4.5cqw;bottom:4cqw;z-index:4;background:var(--card);border:1px solid var(--line);border-radius:4cqw;
+    padding:3cqw 4cqw;font-size:3.4cqw;display:flex;justify-content:space-between;align-items:center;gap:2cqw;box-shadow:var(--shadow);
     opacity:0;transform:translateY(8px);transition:opacity .3s ease, transform .3s ease;pointer-events:none}
-  .toast.show{opacity:1;transform:none}
-  .toast b{color:var(--accent)}
+  .toast.show{opacity:1;transform:none;pointer-events:auto}
+  .toast span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .toast button{border:0;background:none;padding:0;color:var(--accent);font:700 3.4cqw/1.2 -apple-system,sans-serif;cursor:pointer;flex:0 0 auto}
   .hint{position:absolute;bottom:-3.2rem;left:0;right:0;text-align:center;color:var(--muted);font-size:.86rem}
 
   section{padding:4.5rem 0}
@@ -143,6 +151,8 @@
   /* En sombre, l'îlot noir se confond avec l'écran : un liseré discret le garde visible. */
   @media (prefers-color-scheme: dark){ .device::after,.island{box-shadow:0 0 0 1.5px rgba(255,255,255,.16), inset 0 0 0 1px rgba(255,255,255,.05)} }
   .shots .device:last-child{transform:translateY(-1.6rem)}
+  .shots.solo .device{width:52%}
+  .shots.solo .device:last-child{transform:none}
   .list{list-style:none;margin:1.5rem 0 0;padding:0;display:grid;gap:.9rem}
   .list li{display:flex;gap:.8rem;color:var(--ink-2)}
   .list li::before{content:"";flex:0 0 .55rem;height:.55rem;margin-top:.55rem;border-radius:50%;background:linear-gradient(120deg,var(--a1),var(--a2))}
@@ -191,6 +201,7 @@
   @media (max-width:560px){
     .grid,.plans{grid-template-columns:1fr}
     .device{width:47%}
+    .shots.solo .device{width:62%}
   }
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
@@ -244,6 +255,7 @@
     <a class="brand" href="#top"><img src="../assets/icon.png" alt="" width="32" height="32">StockMe</a>
     <div class="links">
       <a href="#fonctions">Funktionen</a>
+      <a href="#ajouter">Hinzufügen</a>
       <a href="#ventes">Verkäufe</a>
       <a href="#pro">StockMe Pro</a>
       <a href="#questions">Fragen</a>
@@ -261,12 +273,12 @@
     <div>
       <span class="eyebrow">Bestandsverwaltung für den Wiederverkauf</span>
       <h1>Jeder Artikel <span class="grad">an seinem Platz.</span></h1>
-      <p class="lead">Etwas verkauft? Finde es, ohne jede Kiste zu durchwühlen. StockMe ordnet deinen Wiederverkaufsbestand mit Fotos und Lagerorten, importiert deine Inserate von Vinted, Leboncoin oder eBay und verfolgt deine Verkäufe bis zum Gewinn.</p>
+      <p class="lead">Etwas verkauft? Finde es, ohne jede Kiste zu durchwühlen. Füge deine Inserate von Vinted oder eBay mit einer Geste hinzu, ordne deinen Bestand mit Fotos und Lagerorten und verfolge deine Verkäufe bis zum Nettogewinn.</p>
       <a class="btn" href="https://apps.apple.com/app/id6782598173">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.19-1.73-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.11 8.79.73 1.06 1.6 2.25 2.75 2.21 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.7.71 2.87.69 1.19-.02 1.94-1.08 2.66-2.15.84-1.23 1.19-2.42 1.21-2.48-.03-.01-2.32-.89-2.34-3.54ZM14.2 6.1c.61-.74 1.02-1.77.91-2.8-.88.04-1.94.59-2.57 1.33-.56.65-1.06 1.7-.93 2.7.98.08 1.98-.5 2.59-1.23Z"/></svg>
         Laden im App&nbsp;Store
       </a>
-      <p class="meta">Kostenlos bis 15 Artikel · Ohne Konto · iPhone und iPad · iOS&nbsp;15.1 oder neuer</p>
+      <p class="meta">Kostenlos bis 10 Artikel · Ohne Konto · iPhone und iPad · iOS&nbsp;15.1 oder neuer</p>
     </div>
 
     <div class="stage">
@@ -279,9 +291,9 @@
           <div class="count" id="count" aria-live="polite"></div>
           <div class="cards" id="cards"></div>
         </div>
-        <div class="toast" id="toast" role="status"><span id="toastText"></span><b>Rückgängig</b></div>
+        <div class="toast" id="toast" role="status"><span id="toastText"></span><button type="button" id="undo">Rückgängig</button></div>
       </div>
-      <p class="hint">Probier’s aus: Tippe auf einen Status oder eine Taste.</p>
+      <p class="hint">Probier’s aus: Wische eine Karte nach links.</p>
     </div>
   </div>
 </header>
@@ -292,33 +304,33 @@
   <div class="wrap">
     <div class="head reveal">
       <h2>Dein Wiederverkaufsbestand, endlich aufgeräumt.</h2>
-      <p>Vom Karton bis zum versendeten Paket behält StockMe jeden Artikel und seinen Lagerort im Blick.</p>
+      <p>Vom Inserat bis zum versendeten Paket behält StockMe jeden Artikel und seinen Lagerort im Blick.</p>
     </div>
     <div class="grid">
       <div class="feat reveal">
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h16v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1Z"/><path d="M3 4h18v3H3zM10 11h4"/></svg></div>
-        <h3>Lagerorte</h3>
-        <p>Kiste A1, Kleiderschrank, Werkstattregal: Jeder Artikel weiß, wo er liegt. Benenne um, führe zusammen oder verschiebe mehrere Artikel auf einmal.</p>
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg></div>
+        <h3>Inserate mit einer Geste</h3>
+        <p>Tippe in Vinted oder eBay auf Teilen und dann auf StockMe. Oder kopiere den Link und tippe auf „Link einfügen und importieren“: Das Inserat kommt schon ausgefüllt an.</p>
       </div>
       <div class="feat reveal">
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg></div>
-        <h3>Importierte Inserate</h3>
-        <p>Füge den Link eines Inserats von Vinted, Leboncoin oder eBay ein oder teile es mit StockMe: Die verfügbaren Angaben werden übernommen, du prüfst sie vor dem Hinzufügen.</p>
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h16v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1Z"/><path d="M3 4h18v3H3zM10 11h4"/></svg></div>
+        <h3>Lagerorte</h3>
+        <p>Kiste A1, Kleiderschrank, Werkstattregal: Jeder Artikel weiß, wo er liegt. Benenne um, führe zusammen oder verschiebe mehrere Artikel auf einmal. Der Lagerort ist optional.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/></svg></div>
+        <h3>Ein Status für jeden Schritt</h3>
+        <p>Auf Lager, inseriert, versendet, verkauft, archiviert. Der Tab „Aktiv“ zeigt, was noch zu verkaufen oder zu liefern ist, mit einem Zähler pro Status.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/><path d="M20 12H9"/></svg></div>
+        <h3>Ein Schritt, eine Geste</h3>
+        <p>Wische einen Artikel nach links, um ihn zu inserieren, zu versenden, zu verkaufen oder zu archivieren; halte ihn gedrückt, um ihn auszuwählen. Jede Änderung lässt sich einige Sekunden lang rückgängig machen.</p>
       </div>
       <div class="feat reveal">
         <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.5"/></svg></div>
         <h3>Fotos direkt aufnehmen</h3>
         <p>Fotografiere den Artikel direkt in der App oder wähle ein Bild aus deiner Fotomediathek.</p>
-      </div>
-      <div class="feat reveal">
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/></svg></div>
-        <h3>Ein Status für jeden Schritt</h3>
-        <p>Auf Lager, veröffentlicht, versendet, verkauft, archiviert: Tabs mit Zählern zeigen, wo jeder Artikel steht.</p>
-      </div>
-      <div class="feat reveal">
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/><path d="M20 12H9"/></svg></div>
-        <h3>Schnelle Gesten</h3>
-        <p>Wische eine Karte zum Archivieren, halte gedrückt, um mehrere auszuwählen. Jede Statusänderung lässt sich mit einem Tippen rückgängig machen.</p>
       </div>
       <div class="feat reveal">
         <div class="ic"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M9 4v16"/></svg></div>
@@ -329,46 +341,66 @@
   </div>
 </section>
 
-<section id="ventes" class="tint">
+<section id="ajouter" class="tint">
   <div class="wrap duo">
-    <div class="shots reveal">
-      <div class="device"><picture><source srcset="../assets/shots/de/finance-sombre.jpg" media="(prefers-color-scheme: dark)"><img src="../assets/shots/de/finance-clair.jpg" alt="Der Bildschirm „Finanzen“ in StockMe: erhaltener Betrag, Gewinn und Einnahmen pro Monat" loading="lazy" width="603" height="1311"></picture></div>
-      <div class="device"><picture><source srcset="../assets/shots/de/stock-sombre.jpg" media="(prefers-color-scheme: dark)"><img src="../assets/shots/de/stock-clair.jpg" alt="Die Bestandsliste in StockMe mit Status-Tabs und Artikelkarten" loading="lazy" width="603" height="1311"></picture></div>
-    </div>
     <div class="reveal">
-      <h2>Vom Inserat zum Verkauf, bis zum Gewinn.</h2>
-      <p style="color:var(--ink-2);font-size:1.08rem;margin:0">Erfasse jeden Verkauf zum tatsächlich eingenommenen Preis und sieh, was dir wirklich bleibt.</p>
+      <h2>Füge deine Inserate mit einer Geste hinzu.</h2>
+      <p style="color:var(--ink-2);font-size:1.08rem;margin:0">Dein Inserat ist schon online: StockMe übernimmt es, statt dich alles noch einmal tippen zu lassen.</p>
       <ul class="list">
-        <li><span><b>Erhaltener Betrag und Gewinn.</b> Erhaltener Betrag minus Einkaufspreis und Gebühren. Ein Verkauf ohne Einkaufspreis wird markiert, statt das Ergebnis stillschweigend zu schönen.</span></li>
-        <li><span><b>Ein Diagramm pro Monat.</b> Tippe auf einen Monat, um nur seine Verkäufe zu sehen.</span></li>
-        <li><span><b>Nützliche Filter.</b> Zeitraum, Plattform, Lagerort und Kategorie, mit einem Kalender für die Daten.</span></li>
-        <li><span><b>CSV-Export.</b> Kompatibel mit Excel, für deine Buchhaltung.</span></li>
-        <li><span><b>Inserate, die liegen bleiben.</b> StockMe erkennt Artikel, die seit über 30&nbsp;Tagen veröffentlicht sind, ohne verkauft zu werden.</span></li>
+        <li><span><b>Teilen, dann StockMe.</b> In der App oder auf der Website der Plattform schickt die Teilen-Taste das Inserat an StockMe, und der Import startet sofort.</span></li>
+        <li><span><b>Oder eine einzige Taste.</b> Kopiere den Link des Inserats und tippe auf „Link einfügen und importieren“. „Link eingeben“ bleibt da, falls du ihn lieber tippst.</span></li>
+        <li><span><b>Das Inserat, schon ausgefüllt.</b> Name, Preis, Foto, Kategorie und Plattform werden übernommen, wenn das Inserat sie liefert, in einer großen Karte, die du vor dem Hinzufügen prüfst.</span></li>
+        <li><span><b>Dann nur noch einräumen.</b> Wähle einen Lagerort oder keinen: Er ist optional. Der zuletzt verwendete wird vorgeschlagen.</span></li>
+        <li><span><b>Auch manuell.</b> Name, Preis, Foto und Menge, dazu die geschätzte Marge, sobald du Einkaufspreis und Gebühren eingibst. Verlässt du den Bildschirm, wartet deine Eingabe als Entwurf.</span></li>
       </ul>
+    </div>
+    <div class="shots reveal">
+      <div class="device"><picture><img src="../assets/shots/de/annonce-clair.jpg" alt="Der Tab „Aus Inserat“ in StockMe: die Taste „Link einfügen und importieren“ unter dem Hinweis „auf Teilen und dann auf StockMe tippen“" loading="lazy" width="603" height="1311"></picture></div>
+      <div class="device"><picture><img src="../assets/shots/de/ajouter-clair.jpg" alt="Ein in StockMe importiertes Vinted-Inserat: große Karte mit Foto, Name und Angebotspreis, Lagerort optional" loading="lazy" width="603" height="1311"></picture></div>
     </div>
   </div>
 </section>
 
-<section id="ajouter">
+<section id="stock">
   <div class="wrap duo flip">
     <div class="reveal">
-      <h2>Einen Artikel hinzuzufügen dauert Sekunden.</h2>
-      <p style="color:var(--ink-2);font-size:1.08rem;margin:0">Aus einem Inserat oder manuell, wie du willst: StockMe merkt sich deine Arbeitsweise.</p>
+      <h2>Jeder Schritt mit einer Geste, bis zum Verkauf.</h2>
+      <p style="color:var(--ink-2);font-size:1.08rem;margin:0">Die Liste zeigt zuerst, was noch zu tun ist, und jeder Artikel kommt mit einem Wischen weiter.</p>
       <ul class="list">
-        <li><span><b>Aus einem Inserat.</b> Ein Link oder die Teilen-Taste in Safari oder der App der Plattform: Verfügbarer Name, Preis und Foto werden übernommen.</span></li>
-        <li><span><b>Manuell.</b> Name, Preis, Foto, Lagerort, Menge. Der zuletzt verwendete Lagerort wird vorgeschlagen.</span></li>
-        <li><span><b>Eine geschätzte Marge.</b> Gib Einkaufspreis und Gebühren ein, um die Marge schon vor dem Verkauf zu sehen.</span></li>
-        <li><span><b>Entwurf bleibt erhalten.</b> Verlässt du den Bildschirm, wartet deine Eingabe auf dich.</span></li>
+        <li><span><b>Der Tab „Aktiv“.</b> Auf Lager, inseriert oder versendet: Was noch zu verkaufen oder zu liefern ist, steht vorn. „Alle“ zeigt auch Verkäufe und Archiviertes.</span></li>
+        <li><span><b>Die Marge auf jeder Karte.</b> Sobald der Einkaufspreis bekannt ist, zeigt die Karte die geschätzte Marge, und ein Inserat zeigt, wie lange es schon online ist: „Seit 5&nbsp;Tagen online“.</span></li>
+        <li><span><b>Wischen für den nächsten Schritt.</b> Inserieren, Versenden, Verkaufen oder Archivieren, je nachdem, wo der Artikel steht. Jede Änderung lässt sich einige Sekunden lang rückgängig machen.</span></li>
+        <li><span><b>Details, die sich korrigieren lassen.</b> Tippe auf die Statusmarke, um den Status zu ändern; Angebotspreis, Einkaufspreis und Gebühren bearbeitest du in den Artikeldetails.</span></li>
+        <li><span><b>Inserate, die liegen bleiben.</b> StockMe erkennt Artikel, die seit über 30&nbsp;Tagen inseriert sind, ohne verkauft zu werden.</span></li>
       </ul>
     </div>
     <div class="shots reveal">
-      <div class="device"><picture><source srcset="../assets/shots/de/ajouter-sombre.jpg" media="(prefers-color-scheme: dark)"><img src="../assets/shots/de/ajouter-clair.jpg" alt="Der Bildschirm „Hinzufügen“ in StockMe im Modus „Manuell“, mit Kamera" loading="lazy" width="603" height="1311"></picture></div>
-      <div class="device"><picture><source srcset="../assets/shots/de/fiche-sombre.jpg" media="(prefers-color-scheme: dark)"><img src="../assets/shots/de/fiche-clair.jpg" alt="Die Details eines Artikels in StockMe: Foto, Preise und geschätzte Marge" loading="lazy" width="603" height="1311"></picture></div>
+      <div class="device"><picture><source srcset="../assets/shots/de/stock-sombre.jpg" media="(prefers-color-scheme: dark)"><img src="../assets/shots/de/stock-clair.jpg" alt="Die Bestandsliste in StockMe: Tab „Aktiv“, Marge und „Seit … online“ auf den Karten" loading="lazy" width="603" height="1311"></picture></div>
+      <div class="device"><picture><img src="../assets/shots/de/fiche-clair.jpg" alt="Die Details eines Artikels in StockMe: Statusmarke, Taste „Verkauf erfassen“, Angebotspreis und Einkaufspreis" loading="lazy" width="603" height="1311"></picture></div>
     </div>
   </div>
 </section>
 
-<section id="ipad" class="tint">
+<section id="ventes" class="tint">
+  <div class="wrap duo">
+    <div class="reveal">
+      <h2>Vom Verkauf zum Nettogewinn.</h2>
+      <p style="color:var(--ink-2);font-size:1.08rem;margin:0">Erfasse jeden Verkauf zum tatsächlich erhaltenen Preis, mit seinen Gebühren, und sieh, was dir wirklich bleibt.</p>
+      <ul class="list">
+        <li><span><b>Nettogewinn und Marge.</b> Eingenommen minus Einkaufspreis und Gebühren. Ein Verkauf ohne Einkaufspreis wird markiert, statt das Ergebnis stillschweigend zu schönen.</span></li>
+        <li><span><b>Verkaufsgebühren.</b> Versand, Provision: Gib sie beim Erfassen des Verkaufs ein, sie werden vom Gewinn abgezogen.</span></li>
+        <li><span><b>Der laufende Monat im Vergleich zum Vormonat.</b> Dazu ein Diagramm pro Monat, eingenommen oder Gewinn: Tippe auf einen Monat, um nur seine Verkäufe zu sehen.</span></li>
+        <li><span><b>Eine Analyse deiner Verkäufe.</b> Durchschnittliche Verkaufsdauer, Gewinn nach Plattform und nach Kategorie.</span></li>
+        <li><span><b>Filter und CSV-Export.</b> Zeitraum, Plattform, Lagerort und Kategorie; ein Export für Excel, für deine Buchhaltung.</span></li>
+      </ul>
+    </div>
+    <div class="shots solo reveal">
+      <div class="device"><picture><img src="../assets/shots/de/finance-clair.jpg" alt="Der Bildschirm „Finanzen“ in StockMe: Nettogewinn, Marge, Vergleich mit dem Vormonat und Diagramm „Eingenommen“ oder „Gewinn“" loading="lazy" width="603" height="1311"></picture></div>
+    </div>
+  </div>
+</section>
+
+<section id="ipad">
   <div class="wrap">
     <div class="head reveal">
       <h2>Auf dem iPad passt alles auf einen Bildschirm.</h2>
@@ -377,11 +409,11 @@
     <div class="ipad-duo">
       <div class="tablets reveal">
         <div class="tablet"><picture><source srcset="../assets/shots/de/ipad-stock-sombre.jpg" media="(prefers-color-scheme: dark)"><img src="../assets/shots/de/ipad-stock-clair.jpg" alt="StockMe auf dem iPad: links die Bestandstabelle, rechts die Details der mechanischen Tastatur" loading="lazy" width="744" height="1133"></picture></div>
-        <div class="tablet"><picture><source srcset="../assets/shots/de/ipad-finance-sombre.jpg" media="(prefers-color-scheme: dark)"><img src="../assets/shots/de/ipad-finance-clair.jpg" alt="StockMe auf dem iPad: links die Zahlen unter „Finanzen“, rechts die erfassten Verkäufe" loading="lazy" width="744" height="1133"></picture></div>
+        <div class="tablet"><picture><img src="../assets/shots/de/ipad-finance-clair.jpg" alt="StockMe auf dem iPad: links die Zahlen unter „Finanzen“, rechts die erfassten Verkäufe" loading="lazy" width="744" height="1133"></picture></div>
       </div>
       <ul class="list reveal">
         <li><span><b>Liste und Details nebeneinander.</b> Tippe auf einen Artikel: Seine Details öffnen sich rechts, ohne die Liste zu verlassen.</span></li>
-        <li><span><b>Eine übersichtliche Tabelle.</b> Lagerort, Status und Preis in Spalten, sobald genug Platz ist.</span></li>
+        <li><span><b>Eine übersichtliche Tabelle.</b> Lagerort, Status, Preis, Kosten, Marge, Plattform und Online-Dauer in Spalten, sobald genug Platz ist; tippe auf eine Überschrift zum Sortieren.</span></li>
         <li><span><b>Finanzen in zwei Bereichen.</b> Zahlen und Diagramm auf der einen, erfasste Verkäufe auf der anderen Seite.</span></li>
         <li><span><b>Hinzufügen mit Prüfung.</b> Links die Eingabe, rechts die Zusammenfassung des Artikels vor dem Hinzufügen.</span></li>
       </ul>
@@ -389,7 +421,7 @@
   </div>
 </section>
 
-<section id="vie-privee">
+<section id="vie-privee" class="tint">
   <div class="wrap">
     <div class="head reveal">
       <h2>Dein Bestand bleibt deiner.</h2>
@@ -415,7 +447,7 @@
   </div>
 </section>
 
-<section id="pro" class="tint">
+<section id="pro">
   <div class="wrap">
     <div class="head reveal">
       <h2>Kostenlos starten. Ein einziger Kauf für mehr.</h2>
@@ -426,9 +458,8 @@
         <h3>StockMe</h3>
         <div class="price">Kostenlos</div>
         <ul>
-          <li>Bis zu 15 Artikel</li>
-          <li>Bis zu 5 Lagerorte</li>
-          <li>Bis zu 10 importierte Inserate</li>
+          <li>Bis zu 10 Artikel, manuell erfasst oder importiert</li>
+          <li>Bis zu 3 Lagerorte</li>
           <li>Verkäufe, Finanzen und CSV-Export</li>
           <li>Backup und Wiederherstellung</li>
         </ul>
@@ -437,9 +468,8 @@
         <h3>StockMe Pro</h3>
         <div class="price">Einmalkauf</div>
         <ul>
-          <li>Unbegrenzte Artikel</li>
+          <li>Unbegrenzte Artikel, erfasst oder importiert</li>
           <li>Unbegrenzte Lagerorte</li>
-          <li>Unbegrenzte importierte Inserate</li>
           <li>Alles aus der kostenlosen Version</li>
           <li>Preis in der App, je nach Land</li>
         </ul>
@@ -448,13 +478,13 @@
   </div>
 </section>
 
-<section id="questions">
+<section id="questions" class="tint">
   <div class="wrap">
     <div class="head reveal"><h2>Häufige Fragen</h2></div>
     <div class="faq reveal">
       <details>
         <summary>Ist StockMe kostenlos?</summary>
-        <p>Ja, bis zu 15 Artikel, 5 Lagerorte und 10 importierte Inserate. StockMe Pro hebt diese Grenzen mit einem <strong>Einmalkauf</strong> auf, ohne Abo. Backup, Wiederherstellung und Exporte bleiben kostenlos.</p>
+        <p>Ja, bis zu 10 Artikel (manuell erfasst oder importiert) und 3 Lagerorte. StockMe Pro hebt diese Grenzen mit einem <strong>Einmalkauf</strong> auf, ohne Abo. Hast du schon mehr, bleibt alles erhalten und bearbeitbar; nur das Hinzufügen neuer Artikel oder Lagerorte ist begrenzt. Backup, Wiederherstellung und Exporte bleiben kostenlos.</p>
       </details>
       <details>
         <summary>Brauche ich ein Konto?</summary>
@@ -462,15 +492,15 @@
       </details>
       <details>
         <summary>Wie importiere ich ein Inserat?</summary>
-        <p>Füge unter „Hinzufügen“ den Link des Inserats ein und tippe auf <em>Importieren</em>, oder nutze die Teilen-Taste auf der Website oder in der App von Vinted, Leboncoin oder eBay und wähle StockMe. Die verfügbaren Angaben werden übernommen und du prüfst sie vor dem Hinzufügen. Manche Seiten schränken den Zugriff gelegentlich ein: Die manuelle Eingabe ist immer möglich.</p>
+        <p>Tippe in der App oder auf der Website von Vinted oder eBay auf Teilen und dann auf StockMe: Der Import startet von selbst. Du kannst auch den Link des Inserats kopieren und unter Hinzufügen&nbsp;› Aus Inserat auf <em>Link einfügen und importieren</em> tippen. Die verfügbaren Angaben (Name, Preis, Foto, Kategorie, Plattform) werden übernommen und du prüfst sie vor dem Hinzufügen. Manche Seiten schränken den Zugriff gelegentlich ein: Die manuelle Eingabe ist immer möglich.</p>
       </details>
       <details>
-        <summary>Gehört StockMe zu Vinted, Leboncoin oder eBay?</summary>
+        <summary>Gehört StockMe zu Vinted oder eBay?</summary>
         <p>Nein. StockMe ist von diesen Seiten unabhängig und liest nur die öffentlichen Angaben der Inserate, die du importierst.</p>
       </details>
       <details>
         <summary>Wie wird der Gewinn berechnet?</summary>
-        <p>Erhaltener Betrag minus Einkaufspreis und Gebühren. Hat ein Verkauf keinen Einkaufspreis, zählt er mit 0&nbsp;€ und StockMe weist unter dem Gewinn darauf hin, damit du weißt, dass die Zahl optimistisch ist.</p>
+        <p>Erhaltener Betrag minus Einkaufspreis und Gebühren, Verkaufsgebühren inklusive. Hat ein Verkauf keinen Einkaufspreis, zählt er mit 0&nbsp;€ und StockMe weist unter dem Gewinn darauf hin, damit du weißt, dass die Zahl optimistisch ist.</p>
       </details>
       <details>
         <summary>Ich habe ein neues iPhone. Wie bekomme ich meinen Bestand zurück?</summary>
@@ -488,7 +518,7 @@
   </div>
 </section>
 
-<section id="aide" class="tint">
+<section id="aide">
   <div class="wrap">
     <div class="head reveal"><h2>Brauchst du Hilfe?</h2></div>
     <div class="help reveal">
@@ -499,7 +529,7 @@
   </div>
 </section>
 
-<section class="closing">
+<section class="closing tint">
   <div class="wrap reveal">
     <img src="../assets/icon.png" alt="StockMe-Symbol" width="84" height="84" loading="lazy">
     <h2>Dein Bestand <span class="grad">beginnt hier.</span></h2>
@@ -522,45 +552,115 @@
 
 <script>
 (function(){
-  var T={"aria":"Demo: eine StockMe-Bestandsliste","filterAria":"Nach Status filtern","undo":"Rückgängig","hint":"Probier’s aus: Tippe auf einen Status oder eine Taste.","all":"Alle","labels":{"stock":"Auf Lager","pub":"Veröffentlicht","ship":"Versendet","sold":"Verkauft"},"publish":"Inserieren","sold":"Verkauft","alreadySold":"Bereits verkauft","article":"Artikel","articles":"Artikel","unit":"1 Einheit","quote":["„","“"],"items":[["Mechanische Tastatur","Computer · Leboncoin",65,"pub","Kiste A1","keyboard"],["Vintage-Jeansjacke","Kleidung · Vinted",35,"stock","Kleiderschrank","jacket"],["Schreibtischlampe","Haushalt · Leboncoin",30,"pub","Werkstattregal","lamp"],["Kabellose Kopfhörer","Audio · eBay",80,"sold","Kiste A1","airpods"],["Handheld-Konsole","Videospiele · Leboncoin",120,"ship","Kiste A2",""]],"locale":"de-DE","suggest":{"fr":{"text":"Cette page existe en français","href":"../"},"en":{"text":"This page is available in English","href":"../en/"},"es":{"text":"Esta página está disponible en español","href":"../es/"},"it":{"text":"Questa pagina è disponibile in italiano","href":"../it/"},"pt":{"text":"Esta página está disponível em português","href":"../pt/"}},"current":"de","root":"../"};
-  // Démonstration vivante : mêmes statuts, onglets et action rapide que l'app.
+  var T={"aria":"Demo: eine StockMe-Bestandsliste","filterAria":"Nach Status filtern","undo":"Rückgängig","hint":"Probier’s aus: Wische eine Karte nach links.","active":"Aktiv","all":"Alle","labels":{"stock":"Auf Lager","pub":"Inseriert","ship":"Versendet","sold":"Verkauft","arch":"Archiviert"},"steps":{"pub":"Inserieren","ship":"Versenden","sold":"Verkaufen","arch":"Archivieren"},"listed":"Seit {n} Tagen online","article":"Artikel","articles":"Artikel","unit":"1 Einheit","quote":["„","“"],"items":[["Vintage-Jeansjacke","Kleidung · Vinted",35,"stock","Kleiderschrank","jacket",23,0],["Mechanische Tastatur","Computer · eBay",65,"pub","Kiste A1","keyboard",35,5],["Schreibtischlampe","Haushalt · Vinted",30,"pub","Werkstattregal","lamp",22,7],["Handheld-Konsole","Videospiele · eBay",120,"ship","Kiste A2","",50,0],["Kabellose Kopfhörer","Audio · eBay",80,"sold","Kiste A1","airpods",37,0]],"locale":"de-DE","suggest":{"fr":{"text":"Cette page existe en français","href":"../"},"en":{"text":"This page is available in English","href":"../en/"},"es":{"text":"Esta página está disponible en español","href":"../es/"},"it":{"text":"Questa pagina è disponibile in italiano","href":"../it/"},"pt":{"text":"Esta página está disponível em português","href":"../pt/"}},"current":"de","root":"../"};
+  // Démonstration vivante, sur le modèle de la liste Stock de l'app 1.1.12 : onglet « Actifs »
+  // par défaut, vignette de statut, marge et « En ligne depuis » sur les cartes, glissement vers
+  // la gauche pour l'étape suivante (utils/swipe-steps.ts), changement annulable.
   var labels=T.labels;
-  // Mêmes icônes que l'app (Material « sell », « campaign », « check »).
-  var IC={
-    sell:'<svg class="ic-sell" viewBox="0 0 24 24"><path d="M21.41 11.41l-8.83-8.83c-.37-.37-.88-.58-1.41-.58H4c-1.1 0-2 .9-2 2v7.17c0 .53.21 1.04.59 1.41l8.83 8.83c.78.78 2.05.78 2.83 0l7.17-7.17c.78-.78.78-2.04-.01-2.83zM6.5 8C5.67 8 5 7.33 5 6.5S5.67 5 6.5 5 8 5.67 8 6.5 7.33 8 6.5 8z"/></svg>',
-    pub:'<svg class="ic-pub" viewBox="0 0 24 24"><path d="M18 11v2h4v-2h-4zm-2 6.61c.96.71 2.21 1.65 3.2 2.39.4-.53.8-1.07 1.2-1.6-.99-.74-2.24-1.68-3.2-2.4-.4.54-.8 1.08-1.2 1.61zM20.4 5.6c-.4-.53-.8-1.07-1.2-1.6-.99.74-2.24 1.68-3.2 2.4.4.53.8 1.07 1.2 1.6.96-.72 2.21-1.65 3.2-2.4zM4 9c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2h1v4h2v-4h1l5 3V6L8 9H4zm11.5 3c0-1.33-.58-2.53-1.5-3.35v6.69c.92-.81 1.5-2.01 1.5-3.34z"/></svg>',
-    done:'<svg class="ic-done" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.42L9 19 21 7l-1.41-1.41z"/></svg>'
+  // Icônes Material de l'app (inventory_2, campaign, local_shipping, sell, archive, trending_up).
+  var P={
+    stock:'M20 2H4c-1 0-2 .9-2 2v3.01c0 .72.43 1.34 1 1.69V20c0 1.1 1.1 2 2 2h14c.9 0 2-.9 2-2V8.7c.57-.35 1-.97 1-1.69V4c0-1.1-1-2-2-2zm-5 12H9v-2h6v2zm5-7H4V4l16-.02V7z',
+    pub:'M18 11v2h4v-2h-4zm-2 6.61c.96.71 2.21 1.65 3.2 2.39.4-.53.8-1.07 1.2-1.6-.99-.74-2.24-1.68-3.2-2.4-.4.54-.8 1.08-1.2 1.61zM20.4 5.6c-.4-.53-.8-1.07-1.2-1.6-.99.74-2.24 1.68-3.2 2.4.4.53.8 1.07 1.2 1.6.96-.72 2.21-1.65 3.2-2.4zM4 9c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2h1v4h2v-4h1l5 3V6L8 9H4zm11.5 3c0-1.33-.58-2.53-1.5-3.35v6.69c.92-.81 1.5-2.01 1.5-3.34z',
+    ship:'M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9l1.96 2.5H17V9.5h2.5zm-1.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z',
+    sold:'M21.41 11.41l-8.83-8.83c-.37-.37-.88-.58-1.41-.58H4c-1.1 0-2 .9-2 2v7.17c0 .53.21 1.04.59 1.41l8.83 8.83c.78.78 2.05.78 2.83 0l7.17-7.17c.78-.78.78-2.04-.01-2.83zM6.5 8C5.67 8 5 7.33 5 6.5S5.67 5 6.5 5 8 5.67 8 6.5 7.33 8 6.5 8z',
+    arch:'M20.54 5.23l-1.39-1.68C18.88 3.21 18.47 3 18 3H6c-.47 0-.88.21-1.16.55L3.46 5.23C3.17 5.57 3 6.02 3 6.5V19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6.5c0-.48-.17-.93-.46-1.27zM12 17.5L6.5 12H10v-2h4v2h3.5L12 17.5zM5.12 5l.81-1h12l.94 1H5.12z',
+    up:'M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z'
   };
-  var next={stock:["pub",T.publish,IC.pub],pub:["sold",T.sold,IC.sell],ship:["sold",T.sold,IC.sell]};
-  var items=T.items.map(function(i){return {n:i[0],m:i[1],p:i[2],s:i[3],l:i[4],img:i[5]?T.root+"assets/item-"+i[5]+".jpg":""}});
-  var filter="all", tabs=document.getElementById("tabs"), cards=document.getElementById("cards"),
-      count=document.getElementById("count"), toast=document.getElementById("toast"), toastText=document.getElementById("toastText"), timer;
+  function ic(k){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+P[k]+'"/></svg>'}
+  // Étapes proposées au glissement, la principale en premier (comme getSwipeSteps).
+  var steps={stock:["pub","arch"],pub:["ship","sold","arch"],ship:["sold","arch"],sold:["arch"],arch:[]};
+  var active=["stock","pub","ship"];
+  var items=T.items.map(function(i){return {n:i[0],m:i[1],p:i[2],s:i[3],l:i[4],img:i[5]?T.root+"assets/item-"+i[5]+".jpg":"",g:i[6],d:i[7]}});
+  var filter="active", openRow=-1, undo=null, tabs=document.getElementById("tabs"), cards=document.getElementById("cards"),
+      count=document.getElementById("count"), toast=document.getElementById("toast"), toastText=document.getElementById("toastText"),
+      undoBtn=document.getElementById("undo"), timer;
   var euro=new Intl.NumberFormat(T.locale,{style:"currency",currency:"EUR"});
   function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function shown(k){return items.filter(function(i){return k==="all"||(k==="active"?active.indexOf(i.s)>=0:i.s===k)})}
   function render(){
-    var counts={all:items.length};
-    items.forEach(function(i){counts[i.s]=(counts[i.s]||0)+1});
-    var keys=["all","stock","pub","ship","sold"].filter(function(k){return k==="all"||counts[k]||k===filter});
+    var keys=["active","all","stock","pub","ship","sold","arch"].filter(function(k){return k==="active"||k==="all"||shown(k).length||k===filter});
     tabs.innerHTML=keys.map(function(k){
-      return '<button type="button" aria-pressed="'+(k===filter)+'" data-k="'+k+'">'+(k==="all"?T.all:labels[k])+'<span>'+(counts[k]||0)+'</span></button>';
+      return '<button type="button" aria-pressed="'+(k===filter)+'" data-k="'+k+'">'+(k==="active"?T.active:k==="all"?T.all:labels[k])+'<span>'+shown(k).length+'</span></button>';
     }).join("");
-    var shown=items.filter(function(i){return filter==="all"||i.s===filter});
-    count.textContent=shown.length+" "+(shown.length===1?T.article:T.articles);
-    cards.innerHTML=shown.slice(0,4).map(function(i){
-      var idx=items.indexOf(i), nx=next[i.s];
-      return '<div class="card">'+(i.img?'<img src="'+i.img+'" alt="">':'<div class="ph" aria-hidden="true">'+esc(i.n.split(" ").map(function(w){return w[0]}).slice(0,2).join("").toUpperCase())+'</div>')+
-        '<div class="tx"><b>'+esc(i.n)+'</b><small>'+esc(i.m)+'</small><div class="row"><span class="price">'+euro.format(i.p)+'</span><span class="pill s-'+i.s+'">'+labels[i.s]+'</span></div><small>'+esc(T.unit)+' · '+esc(i.l)+'</small></div>'+
-        (nx?'<button class="act" type="button" data-i="'+idx+'" aria-label="'+esc(nx[1]+" : "+i.n)+'"><i aria-hidden="true">'+nx[2]+'</i>'+nx[1]+'</button>':'<button class="act" type="button" disabled aria-label="'+esc(T.alreadySold)+'"><i aria-hidden="true">'+IC.done+'</i>'+T.sold+'</button>')+
-      '</div>';
+    var list=shown(filter);
+    count.textContent=list.length+" "+(list.length===1?T.article:T.articles);
+    openRow=-1;
+    cards.innerHTML=list.slice(0,4).map(function(i){
+      var idx=items.indexOf(i), st=steps[i.s];
+      var acts=st.map(function(k){
+        return '<button type="button" class="a-'+k+'" data-i="'+idx+'" data-k="'+k+'" tabindex="-1">'+ic(k)+esc(T.steps[k])+'</button>';
+      }).join("");
+      var label=[i.n,i.m,labels[i.s],euro.format(i.p)].join(", ");
+      return '<div class="sw" data-i="'+idx+'"><div class="acts">'+acts+'</div>'+
+        '<div class="card"'+(st.length?' tabindex="0" role="button" aria-expanded="false" aria-label="'+esc(label)+'"':'')+'>'+
+        (i.img?'<img src="'+i.img+'" alt="">':'<div class="ph" aria-hidden="true">'+esc(i.n.split(" ").map(function(w){return w[0]}).slice(0,2).join("").toUpperCase())+'</div>')+
+        '<div class="tx"><b>'+esc(i.n)+'</b><small>'+esc(i.m)+'</small><div class="row"><span class="price">'+euro.format(i.p)+'</span>'+
+        (i.g?'<span class="gain">'+ic("up")+'+'+euro.format(i.g)+'</span>':'')+'</div>'+
+        '<small>'+esc(T.unit)+' · '+esc(i.l)+'</small>'+(i.s==="pub"&&i.d?'<small>'+esc(T.listed.replace("{n}",i.d))+'</small>':'')+'</div>'+
+        '<div class="tile t-'+i.s+'" aria-hidden="true">'+ic(i.s)+'<span>'+esc(labels[i.s])+'</span></div>'+
+      '</div></div>';
     }).join("");
   }
+  function rowOf(idx){return cards.querySelector('.sw[data-i="'+idx+'"]')}
+  function setOpen(idx,open){
+    if(open&&openRow>=0&&openRow!==idx)setOpen(openRow,false);
+    var sw=rowOf(idx);if(!sw)return;
+    var card=sw.querySelector(".card"), acts=sw.querySelector(".acts");
+    card.style.transition=""; sw.classList.toggle("on",open);
+    card.style.transform=open?"translateX("+(-acts.offsetWidth)+"px)":"";
+    card.setAttribute("aria-expanded",open);
+    acts.querySelectorAll("button").forEach(function(b){b.tabIndex=open?0:-1});
+    openRow=open?idx:(openRow===idx?-1:openRow);
+  }
+  function show(text){
+    toastText.textContent=text; toast.classList.add("show"); clearTimeout(timer);
+    timer=setTimeout(function(){toast.classList.remove("show");undo=null},4000);
+  }
   tabs.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;filter=b.dataset.k;render()});
+  // Glisser une carte avec le doigt ou la souris ; un toucher ou Entrée l'ouvre aussi.
+  var drag=null, moved=false;
+  cards.addEventListener("pointerdown",function(e){
+    var card=e.target.closest(".card[tabindex]");if(!card||e.button>0)return;
+    var sw=card.parentNode, idx=+sw.dataset.i;
+    drag={idx:idx,sw:sw,card:card,x:e.clientX,y:e.clientY,base:openRow===idx?-sw.querySelector(".acts").offsetWidth:0,on:false,tx:0};
+    moved=false;
+  });
+  cards.addEventListener("pointermove",function(e){
+    if(!drag)return;
+    var dx=e.clientX-drag.x, dy=e.clientY-drag.y;
+    if(!drag.on){ if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(dy))return;
+      drag.on=moved=true; if(openRow>=0&&openRow!==drag.idx)setOpen(openRow,false);
+      drag.sw.classList.add("on"); drag.card.style.transition="none";
+      try{drag.card.setPointerCapture(e.pointerId)}catch(err){} }
+    var w=drag.sw.querySelector(".acts").offsetWidth;
+    drag.tx=Math.max(-w-24,Math.min(0,drag.base+dx));
+    drag.card.style.transform="translateX("+drag.tx+"px)";
+  });
+  function end(){
+    if(!drag)return;
+    if(drag.on){var w=drag.sw.querySelector(".acts").offsetWidth;setOpen(drag.idx,drag.tx<-w/2)}
+    drag=null;
+  }
+  cards.addEventListener("pointerup",end); cards.addEventListener("pointercancel",end);
   cards.addEventListener("click",function(e){
-    var b=e.target.closest("button[data-i]");if(!b)return;
-    var it=items[+b.dataset.i], nx=next[it.s]; it.s=nx[0];
-    toastText.textContent=T.quote[0]+it.n+T.quote[1]+" → "+labels[it.s];
-    toast.classList.add("show"); clearTimeout(timer); timer=setTimeout(function(){toast.classList.remove("show")},2600);
-    render();
+    var b=e.target.closest(".acts button");
+    if(b){
+      var it=items[+b.dataset.i]; undo={i:+b.dataset.i,s:it.s}; it.s=b.dataset.k;
+      render(); show(T.quote[0]+it.n+T.quote[1]+" → "+labels[it.s]); return;
+    }
+    var card=e.target.closest(".card[tabindex]");
+    if(!card||moved){moved=false;return}
+    var idx=+card.parentNode.dataset.i; setOpen(idx,openRow!==idx);
+  });
+  cards.addEventListener("keydown",function(e){
+    var card=e.target.closest(".card[tabindex]");
+    if(!card||e.target!==card||(e.key!=="Enter"&&e.key!==" "))return;
+    e.preventDefault(); var idx=+card.parentNode.dataset.i; setOpen(idx,openRow!==idx);
+    if(openRow===idx)card.parentNode.querySelector(".acts button").focus();
+  });
+  undoBtn.addEventListener("click",function(){
+    if(!undo)return; items[undo.i].s=undo.s; undo=null;
+    toast.classList.remove("show"); render();
   });
   render();
 
