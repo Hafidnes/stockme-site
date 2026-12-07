@@ -1,5 +1,5 @@
 {
-  "updatedAt": "16 November 2026",
+  "updatedAt": "7 December 2026",
   "sections": [
     {
       "title": "Inventory data",
@@ -18,8 +18,8 @@
       "text": "Payments are processed by the Apple or Google store. RevenueCat verifies transactions and Pro entitlements using a technical app-installation or customer identifier, purchased products and purchase status. StockMe does not receive your payment card details. This exchange is needed to activate and restore purchases. The price, billing period and renewal terms, if any, are shown by the store for the selected offer before purchase confirmation."
     },
     {
-      "title": "Optional analytics and diagnostics",
-      "text": "They are disabled by default and can be enabled or withdrawn in Settings > Privacy. With your consent, PostHog (European service region) receives generic screen names and events about imports, first item additions and sales, backups and Pro, plus technical information about the app and device. Context may include the marketplace, import method, duration, a generic outcome or error code and Pro offer information. A pseudonymous technical identifier may be used; this is not absolute anonymity. Sentry receives technical reports limited to error types, code locations and import context restricted to the marketplace, method and technical codes. These events do not send item titles, listing URLs, notes, photos, item identifiers or detailed browsing logs. These services are not used for advertising or cross-app tracking. Automatic PostHog geolocation is disabled for new events. Providers may still process your IP address to transmit and secure requests. Withdrawing consent does not erase data already sent."
+      "title": "Optional analytics and technical diagnostics",
+      "text": "Usage analytics (PostHog, European service region) are disabled by default and can be enabled or withdrawn in Settings > Privacy. With your consent, PostHog receives generic screen names and events about imports, first item additions and sales, backups and Pro, plus technical information about the app and device. Context may include the marketplace, import method, duration, a generic outcome or error code and Pro offer information. A pseudonymous technical identifier may be used; this is not absolute anonymity. Minimal technical error diagnostics (Sentry, European hosting) are enabled by default to detect crashes and import failures: reports are strictly limited to error types, code locations and import context restricted to the marketplace, method and technical codes, with no user identifier and no stored IP address. These events never send item titles, listing URLs, notes, photos, item identifiers or detailed browsing logs. These services are not used for advertising or cross-app tracking. Automatic PostHog geolocation is disabled for new events. Providers may still process your IP address to transmit and secure requests. Withdrawing consent does not erase data already sent."
     },
     {
       "title": "Retention and deletion",

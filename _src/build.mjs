@@ -49,6 +49,34 @@ const picture = (r, l, file, alt, w, h) => {
 const tablet = (r, l, name, alt) => `<div class="tablet">${picture(r, l, `ipad-${name}`, alt, 744, 1133)}</div>`;
 const shot = (r, l, name, alt) => `<div class="device">${picture(r, l, name, alt, 603, 1311)}</div>`;
 
+const stripHtml = (s) => s.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+function jsonLd(l, t) {
+  const url = `${BASE}${dir(l)}`;
+  const faq = (t.faq?.items || []).map(([q, a]) => ({
+    '@type': 'Question',
+    name: stripHtml(q),
+    acceptedAnswer: { '@type': 'Answer', text: stripHtml(a.replace(/\{privacy\}/g, `${BASE}privacy/#${l}`)) },
+  }));
+  const graph = [
+    {
+      '@type': 'SoftwareApplication',
+      name: 'StockMe',
+      operatingSystem: 'iOS 15.1+, iPadOS 15.1+',
+      applicationCategory: 'BusinessApplication',
+      inLanguage: l,
+      url,
+      downloadUrl: STORE,
+      image: `${BASE}assets/touch-icon.png`,
+      screenshot: `${BASE}assets/shots/${l}/stock-clair.jpg`,
+      description: t.description,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+      author: { '@type': 'Person', name: 'Abdelhafid Younes' },
+    },
+    ...(faq.length ? [{ '@type': 'FAQPage', mainEntity: faq }] : []),
+  ];
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+}
+
 function page(l) {
   const t = dicts[l];
   const r = l === 'fr' ? '' : '../';
@@ -78,7 +106,12 @@ ${alternates}
 <meta property="og:locale" content="${t.ogLocale}">
 <meta property="og:url" content="${BASE}${dir(l)}">
 <meta property="og:image" content="${BASE}assets/shots/${l}/stock-clair.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${t.ogTitle}">
+<meta name="twitter:description" content="${t.ogDescription}">
+<meta name="twitter:image" content="${BASE}assets/shots/${l}/stock-clair.jpg">
 <meta name="apple-itunes-app" content="app-id=${APP_ID}">
+<script type="application/ld+json">${jsonLd(l, t)}</script>
 <link rel="icon" href="${r}assets/touch-icon.png">
 <link rel="apple-touch-icon" href="${r}assets/touch-icon.png">
 <style>
@@ -505,3 +538,16 @@ for (const l of LANGS) {
   writeFileSync(out, page(l));
   console.log('écrit', out.replace(site + '/', ''));
 }
+
+const lastmod = new Date().toISOString().slice(0, 10);
+const altXml = LANGS.map((x) => `    <xhtml:link rel="alternate" hreflang="${x}" href="${BASE}${dir(x)}"/>`).join('\n')
+  + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${BASE}en/"/>`;
+const sitemapUrls = [
+  ...LANGS.map((l) => `  <url>\n    <loc>${BASE}${dir(l)}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>${l === 'fr' || l === 'en' ? '1.0' : '0.9'}</priority>\n${altXml}\n  </url>`),
+  `  <url>\n    <loc>${BASE}privacy/</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.4</priority>\n  </url>`,
+].join('\n');
+writeFileSync(join(site, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sitemapUrls}\n</urlset>\n`);
+console.log('écrit sitemap.xml');
+
+writeFileSync(join(site, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${BASE}sitemap.xml\n`);
+console.log('écrit robots.txt');
