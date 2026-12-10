@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculateur de marge achat-revente gratuit (Vinted, Leboncoin, eBay) — StockMe</title>
+<meta name="description" content="Calcule instantanément ton vrai bénéfice net, ta marge et ton ROI en achat-revente sur Vinted, Leboncoin, eBay et Vestiaire Collective (frais, emballage, boost, seuil de rentabilité).">
+<link rel="canonical" href="https://hafidnes.github.io/stockme-site/calculateur-marge-revente/">
+<meta property="og:title" content="Calculateur de marge achat-revente gratuit — Vinted, Leboncoin, eBay">
+<meta property="og:description" content="Calcule ton vrai bénéfice net, ta marge et ton ROI en quelques secondes avant d'acheter ou de publier un article.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://hafidnes.github.io/stockme-site/calculateur-marge-revente/">
+<meta property="og:image" content="https://hafidnes.github.io/stockme-site/assets/shots/fr/stock-clair.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Calculateur de marge achat-revente gratuit — StockMe">
+<meta name="twitter:description" content="Simule ton bénéfice net, tes frais de plateforme et ton ROI sur Vinted, Leboncoin, eBay et Vestiaire Collective.">
+<meta name="twitter:image" content="https://hafidnes.github.io/stockme-site/assets/shots/fr/stock-clair.jpg">
+<meta name="apple-itunes-app" content="app-id=6782598173">
+<link rel="icon" href="../assets/touch-icon.png">
+<link rel="apple-touch-icon" href="../assets/touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Calculateur de marge achat-revente StockMe","url":"https://hafidnes.github.io/stockme-site/calculateur-marge-revente/","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"fr","isAccessibleForFree":true,"description":"Calculateur gratuit de bénéfice net, marge et ROI pour la revente sur Vinted, Leboncoin, eBay et Vestiaire Collective.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Abdelhafid Younes"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quels sont les frais vendeur sur Vinted et Leboncoin ?","acceptedAnswer":{"@type":"Answer","text":"Pour un vendeur particulier, Vinted et Leboncoin prélèvent 0 % de commission sur le prix de vente (la protection acheteur et les frais de port sont payés par l’acheteur). Les coûts réels à déduire restent le prix d’achat, l’emballage, le déplacement et les éventuels boosts d’annonce."}},{"@type":"Question","name":"Comment calculer le bénéfice net d’une vente en achat-revente ?","acceptedAnswer":{"@type":"Answer","text":"La formule exacte est : Bénéfice net = Prix de vente − Prix d’achat − Frais de plateforme − Frais d’emballage/livraison − Frais de boost ou annexes. Le ROI correspond au bénéfice net divisé par le total investi."}},{"@type":"Question","name":"Quels sont les frais vendeur sur eBay et Vestiaire Collective ?","acceptedAnswer":{"@type":"Answer","text":"Sur eBay France, les frais vendeur varient généralement autour de 8 % + 0,35 € selon la catégorie et le statut (particulier ou pro). Sur Vestiaire Collective, la commission vendeur tourne autour de 12 % avec un minimum d’environ 12 €. Le calculateur te permet d’ajuster librement le pourcentage et les frais fixes."}},{"@type":"Question","name":"Comment suivre automatiquement son stock et ses bénéfices sur iPhone ?","acceptedAnswer":{"@type":"Answer","text":"L’application iOS StockMe permet d’importer tes annonces Vinted, Leboncoin ou eBay, de ranger tes articles par emplacement QR, de suivre tes colis et de calculer automatiquement ton bénéfice net mensuel sans compte ni abonnement."}}]}]}</script>
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#f4f6fb; --bg-2:#e9eef8; --card:#ffffff; --ink:#0f172a; --ink-2:#475569; --muted:#64748b;
+    --line:#dde4ef; --accent:#0067d9; --a1:#3b8cff; --a2:#0067d9; --a3:#0047a8;
+    --ok:#18783d; --ok-bg:#e7f6ec; --bad:#c62828; --bad-bg:#fdecec; --warn:#9d5300;
+    --soft:#eef2f8; --shadow:0 20px 50px -28px rgba(0,71,168,.35);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0b0f17; --bg-2:#111827; --card:#161d2b; --ink:#f1f5f9; --ink-2:#c3cddb; --muted:#94a3b8;
+           --line:#263043; --accent:#5aa2ff; --ok:#34c759; --ok-bg:rgba(52,199,89,.15);
+           --bad:#ff6961; --bad-bg:rgba(255,105,97,.15); --warn:#ff9f0a; --soft:#1e2738;
+           --shadow:0 24px 60px -28px rgba(0,0,0,.85); }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent)}
+  .wrap{max-width:64rem;margin:0 auto;padding:0 1.25rem}
+  .grad{background:linear-gradient(120deg,var(--a1),var(--a2) 55%,var(--a3));-webkit-background-clip:text;background-clip:text;color:transparent}
+  @media (prefers-color-scheme: dark){ .grad{background:linear-gradient(120deg,#7fb6ff,#5aa2ff 55%,#3b8cff);-webkit-background-clip:text;background-clip:text} }
+
+  nav{position:sticky;top:0;z-index:20;backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);
+    background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid color-mix(in srgb,var(--line) 75%,transparent)}
+  nav .wrap{display:flex;align-items:center;gap:1.2rem;height:3.75rem}
+  .brand{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.1rem;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+  .brand img{width:32px;height:32px;border-radius:8px}
+  nav .links{display:flex;gap:1.25rem;margin-left:auto}
+  nav .links a{color:var(--ink-2);text-decoration:none;font-size:.93rem;font-weight:550}
+  nav .links a:hover{color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;background:linear-gradient(120deg,var(--a1),var(--a2) 60%,var(--a3));
+    color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:.72rem 1.35rem;font-size:.96rem;
+    box-shadow:0 12px 28px -14px rgba(0,103,217,.75);transition:transform .2s ease}
+  .btn:hover{transform:translateY(-1px)}
+  .btn.small{padding:.48rem 1rem;font-size:.88rem;box-shadow:none}
+
+  header.hero{padding:2.6rem 0 1.8rem}
+  .eyebrow{display:inline-block;font-size:.8rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:.65rem}
+  h1{font-size:clamp(1.9rem,4.5vw,3rem);line-height:1.08;letter-spacing:-.035em;margin:0 0 .85rem;font-weight:850}
+  .lead{font-size:1.08rem;color:var(--ink-2);max-width:44rem;margin:0}
+
+  .calc-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:1.5rem;align-items:start;margin:1.5rem 0 2.5rem}
+  @media (max-width:840px){ .calc-grid{grid-template-columns:1fr} nav .links{display:none} }
+
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:1.25rem;padding:1.5rem;box-shadow:var(--shadow)}
+  .presets{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.25rem}
+  .preset{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:.45rem .9rem;
+    font:650 .88rem/1 -apple-system,sans-serif;cursor:pointer;transition:all .15s ease}
+  .preset:hover{border-color:var(--accent)}
+  .preset[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  @media (max-width:520px){ .fields{grid-template-columns:1fr} }
+  .field{display:flex;flex-direction:column;gap:.35rem}
+  .field.full{grid-column:1 / -1}
+  label{font-size:.86rem;font-weight:650;color:var(--ink-2)}
+  .input-wrap{position:relative;display:flex;align-items:center}
+  input[type="number"], select{
+    width:100%;padding:.72rem .85rem;border-radius:.75rem;border:1px solid var(--line);background:var(--bg);
+    color:var(--ink);font:600 1rem/1.2 -apple-system,sans-serif;font-variant-numeric:tabular-nums
+  }
+  input[type="number"]:focus, select:focus{outline:2px solid var(--accent);border-color:transparent}
+  .unit{position:absolute;right:.85rem;color:var(--muted);font-weight:700;font-size:.9rem;pointer-events:none}
+  .has-unit input{padding-right:2.4rem}
+  .hint{font-size:.78rem;color:var(--muted)}
+
+  .result-hero{border-radius:1rem;padding:1.25rem;margin-bottom:1.1rem;background:var(--ok-bg);border:1px solid color-mix(in srgb,var(--ok) 25%,transparent)}
+  .result-hero.loss{background:var(--bad-bg);border-color:color-mix(in srgb,var(--bad) 25%,transparent)}
+  .result-hero .k{font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2)}
+  .result-hero .v{font-size:clamp(2rem,4vw,2.7rem);font-weight:850;letter-spacing:-.03em;color:var(--ok);font-variant-numeric:tabular-nums;margin:.2rem 0}
+  .result-hero.loss .v{color:var(--bad)}
+  .result-hero .sub{font-size:.9rem;color:var(--ink-2)}
+
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1.1rem}
+  .kpi{background:var(--soft);border-radius:.85rem;padding:.85rem 1rem}
+  .kpi .k{font-size:.78rem;color:var(--muted);font-weight:650}
+  .kpi .v{font-size:1.28rem;font-weight:800;font-variant-numeric:tabular-nums;margin-top:.15rem}
+
+  .breakdown{border-top:1px solid var(--line);padding-top:.9rem;display:flex;flex-direction:column;gap:.45rem;font-size:.9rem}
+  .breakdown .row{display:flex;justify-content:space-between;gap:1rem;color:var(--ink-2)}
+  .breakdown .row b{color:var(--ink);font-variant-numeric:tabular-nums}
+
+  .cta-box{margin-top:1.25rem;padding:1.1rem;border-radius:1rem;background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 14%,var(--card)),color-mix(in srgb,var(--a3) 10%,var(--card)));
+    border:1px solid color-mix(in srgb,var(--accent) 28%,var(--line))}
+  .cta-box .tag{display:inline-block;font-size:.74rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+    background:var(--accent);color:#fff;padding:.22rem .55rem;border-radius:999px;margin-bottom:.5rem}
+  .cta-box p{margin:.25rem 0 .85rem;font-size:.92rem;color:var(--ink-2)}
+
+  section.seo{margin:2.5rem 0 3.5rem}
+  section.seo h2{font-size:1.55rem;letter-spacing:-.025em;margin:2rem 0 .75rem}
+  section.seo p, section.seo li{color:var(--ink-2)}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:.9rem;overflow:hidden;margin:1rem 0 1.5rem;font-size:.93rem}
+  th, td{padding:.75rem 1rem;text-align:left;border-bottom:1px solid var(--line)}
+  th{background:var(--soft);font-weight:750;color:var(--ink)}
+  tr:last-child td{border-bottom:none}
+
+  .faq{display:grid;gap:.85rem;margin-top:1rem}
+  details{background:var(--card);border:1px solid var(--line);border-radius:.9rem;padding:1rem 1.15rem}
+  summary{cursor:pointer;font-weight:700;color:var(--ink)}
+  details p{margin:.65rem 0 0;font-size:.94rem}
+
+  footer{border-top:1px solid var(--line);padding:1.75rem 0;color:var(--muted);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:center}
+  footer a{color:var(--ink-2);text-decoration:none}
+  footer a:hover{color:var(--ink)}
+  footer .sp{flex:1}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../assets/icon.png" alt="StockMe" width="32" height="32">StockMe</a>
+    <div class="links">
+      <a href="../#fonctions">Fonctions</a>
+      <a href="../#ventes">Ventes & marges</a>
+      <a href="../#pro">StockMe Pro</a>
+      <a href="./" aria-current="page" style="color:var(--ink);font-weight:700">Calculateur marge</a>
+    </div>
+    <a class="btn small" href="https://apps.apple.com/app/id6782598173">App Store</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header class="hero">
+    <span class="eyebrow">Outil gratuit achat-revente</span>
+    <h1>Calculateur de <span class="grad">marge &amp; bénéfice net</span> (Vinted, Leboncoin, eBay)</h1>
+    <p class="lead">Vérifie en 5 secondes si un article vaut le coup d’être acheté et revendu : commissions vendeur, emballage, boost, bénéfice net, ROI et prix de vente minimum.</p>
+  </header>
+
+  <section class="calc-grid" aria-label="Calculateur de marge achat-revente">
+    <div class="panel">
+      <div style="font-size:.82rem;font-weight:750;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.55rem">Plateforme de revente</div>
+      <div class="presets" role="group" aria-label="Préréglages plateforme">
+        <button type="button" class="preset" data-preset="vinted" aria-pressed="true">Vinted (0 %)</button>
+        <button type="button" class="preset" data-preset="leboncoin" aria-pressed="false">Leboncoin (0 %)</button>
+        <button type="button" class="preset" data-preset="ebay" aria-pressed="false">eBay (8 % + 0,35)</button>
+        <button type="button" class="preset" data-preset="vestiaire" aria-pressed="false">Vestiaire (12 %, min 12)</button>
+        <button type="button" class="preset" data-preset="custom" aria-pressed="false">Personnalisé</button>
+      </div>
+
+      <div class="fields">
+        <div class="field">
+          <label for="buyPrice">Prix d’achat</label>
+          <div class="input-wrap has-unit">
+            <input id="buyPrice" type="number" min="0" step="0.5" value="18">
+            <span class="unit cur">€</span>
+          </div>
+          <span class="hint">Prix payé en brocante, friperie ou lot</span>
+        </div>
+
+        <div class="field">
+          <label for="sellPrice">Prix de vente visé</label>
+          <div class="input-wrap has-unit">
+            <input id="sellPrice" type="number" min="0" step="0.5" value="42">
+            <span class="unit cur">€</span>
+          </div>
+          <span class="hint">Montant affiché sur ton annonce</span>
+        </div>
+
+        <div class="field">
+          <label for="feePct">Commission plateforme (%)</label>
+          <div class="input-wrap has-unit">
+            <input id="feePct" type="number" min="0" max="90" step="0.1" value="0">
+            <span class="unit">%</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="feeFixed">Frais fixes / minimum</label>
+          <div class="input-wrap has-unit">
+            <input id="feeFixed" type="number" min="0" step="0.05" value="0">
+            <span class="unit cur">€</span>
+          </div>
+          <span class="hint" id="feeFixedHint">Ex. 0,35 € sur eBay</span>
+        </div>
+
+        <div class="field">
+          <label for="packCost">Emballage, envoi, nettoyage</label>
+          <div class="input-wrap has-unit">
+            <input id="packCost" type="number" min="0" step="0.1" value="1.5">
+            <span class="unit cur">€</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="boostCost">Boost / frais annexes</label>
+          <div class="input-wrap has-unit">
+            <input id="boostCost" type="number" min="0" step="0.1" value="0">
+            <span class="unit cur">€</span>
+          </div>
+        </div>
+
+        <div class="field full">
+          <label for="currency">Devise</label>
+          <select id="currency">
+            <option value="€" selected>Euro (€)</option>
+            <option value="$">Dollar ($)</option>
+            <option value="£">Livre sterling (£)</option>
+            <option value="CHF">Franc suisse (CHF)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="result-hero" id="resultBox">
+        <div class="k">Bénéfice net estimé</div>
+        <div class="v" id="netProfit">+22,50 €</div>
+        <div class="sub" id="profitVerdict">Bonne opération : tu récupères plus du double de ta mise.</div>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi">
+          <div class="k">Taux de marge nette</div>
+          <div class="v" id="marginPct">53,6 %</div>
+        </div>
+        <div class="kpi">
+          <div class="k">ROI (retour sur mise)</div>
+          <div class="v" id="roiPct">+115,4 %</div>
+        </div>
+        <div class="kpi">
+          <div class="k">Total investi</div>
+          <div class="v" id="totalCost">19,50 €</div>
+        </div>
+        <div class="kpi">
+          <div class="k">Seuil de rentabilité</div>
+          <div class="v" id="breakEven">19,50 €</div>
+        </div>
+      </div>
+
+      <div class="breakdown">
+        <div class="row"><span>Prix de vente</span><b id="bSell">42,00 €</b></div>
+        <div class="row"><span>Prix d’achat</span><b id="bBuy">−18,00 €</b></div>
+        <div class="row"><span>Commission plateforme</span><b id="bFee">0,00 €</b></div>
+        <div class="row"><span>Emballage &amp; annexes</span><b id="bExtra">−1,50 €</b></div>
+      </div>
+
+      <div class="cta-box">
+        <span class="tag">StockMe sur iPhone &amp; iPad</span>
+        <p><strong>Tu revends régulièrement sur Vinted, Leboncoin ou eBay ?</strong> StockMe calcule automatiquement ton vrai bénéfice net, gère tes emplacements QR et suit tes colis — <strong>sans compte et sans abonnement</strong> (offre des fêtes <strong>-33 %</strong> en cours).</p>
+        <a class="btn" href="https://apps.apple.com/app/id6782598173">Télécharger StockMe gratuitement</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="seo">
+    <h2>Barème indicatif des frais vendeur en achat-revente (2026)</h2>
+    <p>Les frais varient selon la plateforme et ton statut (particulier ou professionnel). Voici les repères les plus utilisés par les revendeurs :</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Plateforme</th>
+          <th>Commission vendeur</th>
+          <th>Point d’attention</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Vinted</strong></td>
+          <td>0 % (particulier)</td>
+          <td>Pense à déduire les pochettes, le scotch, les boosts et les remises négociées.</td>
+        </tr>
+        <tr>
+          <td><strong>Leboncoin</strong></td>
+          <td>0 % (particulier)</td>
+          <td>Frais éventuels uniquement si tu prends une option de mise en avant ou livraison offerte.</td>
+        </tr>
+        <tr>
+          <td><strong>eBay France</strong></td>
+          <td>~8 % + 0,35 €</td>
+          <td>Commission calculée sur le montant total payé par l’acheteur selon la catégorie.</td>
+        </tr>
+        <tr>
+          <td><strong>Vestiaire Collective</strong></td>
+          <td>~12 % (min. ~12 €)</td>
+          <td>Intéressant surtout sur les pièces luxe/créateur au-dessus de 100 €.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Questions fréquentes sur le calcul de marge en revente</h2>
+    <div class="faq">
+      <details open>
+        <summary>Quelle est la différence entre marge nette et ROI en achat-revente ?</summary>
+        <p>La <strong>marge nette</strong> rapporte ton bénéfice au prix de vente (<code>Bénéfice ÷ Prix de vente</code>) : elle mesure la part que tu gardes sur chaque encaissement. Le <strong>ROI</strong> (retour sur investissement) rapporte ton bénéfice à ce que tu as sorti de ta poche (<code>Bénéfice ÷ Coût total investi</code>) : un article acheté 10 € et revendu 25 € net a un ROI de +150 %.</p>
+      </details>
+      <details>
+        <summary>Pourquoi faut-il inclure l’emballage et les boosts dans le calcul ?</summary>
+        <p>Sur des petits paniers entre 10 € et 25 €, 1,50 € d’emballage + 1,95 € de boost représentent vite 15 à 30 % de la marge. Les noter systématiquement évite de surestimer son bénéfice mensuel.</p>
+      </details>
+      <details>
+        <summary>Comment suivre tout son stock multi-plateformes sans tableur Excel ?</summary>
+        <p>Avec <a href="../">StockMe sur iPhone et iPad</a>, tu importes une annonce Vinted, Leboncoin ou eBay en un partage, tu associes un bac/carton par QR code, et ton bénéfice net réel se met à jour automatiquement à chaque vente — le tout en local sur ton appareil.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="../">Accueil StockMe</a>
+    <a href="../privacy/#fr">Politique de confidentialité</a>
+    <a href="mailto:abdelhafid.younes@gmail.com">Contact</a>
+    <span class="sp"></span>
+    <span>© 2026 Abdelhafid Younes</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const presets = {
+    vinted:    { pct: 0,  fixed: 0,    minMode: false, hint: "0 % de commission vendeur sur Vinted" },
+    leboncoin: { pct: 0,  fixed: 0,    minMode: false, hint: "0 % de commission particulier sur Leboncoin" },
+    ebay:      { pct: 8,  fixed: 0.35, minMode: false, hint: "Frais fixes ajoutés en plus du % (ex. 0,35 €)" },
+    vestiaire: { pct: 12, fixed: 12,   minMode: true,  hint: "Minimum de commission appliqué si % inférieur" },
+    custom:    { pct: null, fixed: null, minMode: false, hint: "Ajuste librement % et frais fixes" }
+  };
+
+  let currentPreset = "vinted";
+  const $ = (id) => document.getElementById(id);
+  const buyEl = $("buyPrice"), sellEl = $("sellPrice"), pctEl = $("feePct"),
+        fixedEl = $("feeFixed"), packEl = $("packCost"), boostEl = $("boostCost"),
+        curEl = $("currency"), hintEl = $("feeFixedHint");
+
+  function fmt(val, signed){
+    const cur = curEl.value;
+    const abs = Math.abs(val).toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const sign = val < 0 ? "−" : (signed && val > 0 ? "+" : "");
+    return cur === "$" || cur === "£" ? `${sign}${cur}${abs}` : `${sign}${abs} ${cur}`;
+  }
+
+  function update(){
+    const buy = Math.max(0, parseFloat(buyEl.value) || 0);
+    const sell = Math.max(0, parseFloat(sellEl.value) || 0);
+    const pct = Math.max(0, Math.min(95, parseFloat(pctEl.value) || 0));
+    const fixed = Math.max(0, parseFloat(fixedEl.value) || 0);
+    const pack = Math.max(0, parseFloat(packEl.value) || 0);
+    const boost = Math.max(0, parseFloat(boostEl.value) || 0);
+    const extra = pack + boost;
+
+    const minMode = presets[currentPreset]?.minMode;
+    const pctFee = sell * (pct / 100);
+    const fee = sell === 0 ? 0 : (minMode ? Math.max(pctFee, fixed) : pctFee + fixed);
+
+    const invested = buy + extra;
+    const profit = sell - invested - fee;
+    const margin = sell > 0 ? (profit / sell) * 100 : 0;
+    const roi = invested > 0 ? (profit / invested) * 100 : 0;
+
+    let breakEven = 0;
+    if (pct < 100) {
+      if (minMode) {
+        const bePct = invested / (1 - pct / 100);
+        const beMin = invested + fixed;
+        breakEven = Math.max(bePct, beMin);
+      } else {
+        breakEven = (invested + fixed) / (1 - pct / 100);
+      }
+    }
+
+    document.querySelectorAll(".cur").forEach(el => el.textContent = curEl.value);
+    $("netProfit").textContent = fmt(profit, true);
+    const box = $("resultBox");
+    box.classList.toggle("loss", profit < 0);
+
+    if (profit < 0) {
+      $("profitVerdict").textContent = "Attention : tu vends à perte à ce prix. Vise au moins " + fmt(breakEven, false) + ".";
+    } else if (roi >= 100) {
+      $("profitVerdict").textContent = "Excellente opération : tu doubles (ou plus) ta mise nette.";
+    } else if (roi >= 35) {
+      $("profitVerdict").textContent = "Opération rentable avec une marge confortable.";
+    } else {
+      $("profitVerdict").textContent = "Marge serrée : attention aux négociations ou aux frais d’emballage.";
+    }
+
+    $("marginPct").textContent = margin.toLocaleString("fr-FR", { maximumFractionDigits: 1 }) + " %";
+    $("roiPct").textContent = (roi > 0 ? "+" : "") + roi.toLocaleString("fr-FR", { maximumFractionDigits: 1 }) + " %";
+    $("totalCost").textContent = fmt(invested, false);
+    $("breakEven").textContent = fmt(breakEven, false);
+
+    $("bSell").textContent = fmt(sell, false);
+    $("bBuy").textContent = buy > 0 ? "−" + fmt(buy, false) : fmt(0, false);
+    $("bFee").textContent = fee > 0 ? "−" + fmt(fee, false) : fmt(0, false);
+    $("bExtra").textContent = extra > 0 ? "−" + fmt(extra, false) : fmt(0, false);
+  }
+
+  document.querySelectorAll(".preset").forEach(btn => {
+    btn.addEventListener("click", () => {
+      currentPreset = btn.dataset.preset;
+      document.querySelectorAll(".preset").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+      const p = presets[currentPreset];
+      if (p.pct !== null) pctEl.value = p.pct;
+      if (p.fixed !== null) fixedEl.value = p.fixed;
+      hintEl.textContent = p.hint;
+      update();
+    });
+  });
+
+  [buyEl, sellEl, pctEl, fixedEl, packEl, boostEl, curEl].forEach(el => {
+    el.addEventListener("input", () => {
+      if (el === pctEl || el === fixedEl) {
+        currentPreset = "custom";
+        document.querySelectorAll(".preset").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.preset === "custom")));
+      }
+      update();
+    });
+  });
+
+  update();
+})();
+</script>
+</body>
+</html>
