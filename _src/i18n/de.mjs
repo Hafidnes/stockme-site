@@ -53,9 +53,9 @@ export default {
     ],
   },
   alt: {
-    listing: 'Der Tab „Aus Inserat“ in StockMe: die Taste „Link einfügen und importieren“ unter dem Hinweis „auf Teilen und dann auf StockMe tippen“',
-    add: 'Ein in StockMe importiertes Vinted-Inserat: große Karte mit Foto, Name und Angebotspreis, Lagerort optional',
-    stock: 'Die Bestandsliste in StockMe: Tab „Aktiv“, Marge und „Seit … online“ auf den Karten',
+    jacket: "Jeansjacke mit Preis und Lagerort",
+
+    stock: "Aktiver Bestand mit Fotos und Margen",
     item: 'Die Details eines Artikels in StockMe: Statusmarke, Taste „Verkauf erfassen“, Angebotspreis und Einkaufspreis',
     finance: 'Der Bildschirm „Finanzen“ in StockMe: Nettogewinn, Marge, Vergleich mit dem Vormonat und Diagramm „Eingenommen“ oder „Gewinn“',
   },
@@ -95,7 +95,7 @@ export default {
   ipad: {
     "h2": "Auf dem iPad passt alles auf einen Bildschirm.",
     p: "StockMe nutzt den großen Bildschirm, statt die iPhone-Version einfach zu vergrößern.",
-    altStock: "StockMe auf dem iPad: links die Bestandstabelle, rechts die Details der mechanischen Tastatur",
+    altStock: "Artikel und Lagerorte auf dem iPad",
     altFinance: "StockMe auf dem iPad: links die Zahlen unter „Finanzen“, rechts die erfassten Verkäufe",
     items: [
       [

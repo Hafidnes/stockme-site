@@ -53,9 +53,9 @@ export default {
     ],
   },
   alt: {
-    listing: 'La scheda «Da un annuncio» di StockMe: il pulsante «Incolla il link e importa», sotto l’aiuto «tocca Condividi e poi StockMe»',
-    add: 'Un annuncio Vinted importato in StockMe: scheda grande con foto, nome e prezzo richiesto, e posizione facoltativa',
-    stock: 'L’elenco dell’inventario in StockMe: scheda Attivi, con margine e «Online da» sulle schede degli articoli',
+    jacket: "Giacca di jeans, prezzo e posizione",
+
+    stock: "Inventario attivo con foto e margini",
     item: 'I dettagli di un articolo in StockMe: etichetta di stato, pulsante Registra vendita, prezzo richiesto e prezzo d’acquisto',
     finance: 'La schermata Finanze di StockMe: profitto netto, margine, confronto con il mese precedente e grafico Incassato o Profitto',
   },
@@ -95,7 +95,7 @@ export default {
   ipad: {
     "h2": "Su iPad, tutto sta in un solo schermo.",
     p: "StockMe sfrutta lo schermo grande invece di ingrandire la versione per iPhone.",
-    altStock: "StockMe su iPad: la tabella dell’inventario a sinistra, i dettagli della tastiera meccanica a destra",
+    altStock: "Articoli e posizioni su iPad",
     altFinance: "StockMe su iPad: i dati di Finanze a sinistra, le vendite registrate a destra",
     items: [
       [

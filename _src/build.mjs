@@ -39,13 +39,8 @@ const feat = (f) => `      <div class="feat reveal">
         <p>${f.text}</p>
       </div>`;
 const li = ([b, t]) => `        <li><span><b>${b}</b> ${t}</span></li>`;
-// Captures 1.1.12 : la version sombre n'existe que pour le stock ; ailleurs, la capture claire
-// sert dans les deux thèmes plutôt qu'une capture sombre de l'ancienne interface.
-const DARK = new Set(['stock', 'ipad-stock']);
-const picture = (r, l, file, alt, w, h) => {
-  const dark = DARK.has(file) ? `<source srcset="${r}assets/shots/${l}/${file}-sombre.jpg" media="(prefers-color-scheme: dark)">` : '';
-  return `<picture>${dark}<img src="${r}assets/shots/${l}/${file}-clair.jpg" alt="${alt}" loading="lazy" width="${w}" height="${h}"></picture>`;
-};
+// Captures 1.8.0, interface claire sur les deux thèmes du site.
+const picture = (r, l, file, alt, w, h) => `<picture><img src="${r}assets/shots/${l}/${file}-clair.jpg" alt="${alt}" loading="lazy" width="${w}" height="${h}"></picture>`;
 const tablet = (r, l, name, alt) => `<div class="tablet">${picture(r, l, `ipad-${name}`, alt, 744, 1133)}</div>`;
 const shot = (r, l, name, alt) => `<div class="device">${picture(r, l, name, alt, 603, 1311)}</div>`;
 
@@ -67,7 +62,7 @@ function jsonLd(l, t) {
       url,
       downloadUrl: STORE,
       image: `${BASE}assets/touch-icon.png`,
-      screenshot: `${BASE}assets/shots/${l}/stock-clair.jpg`,
+      screenshot: `${BASE}assets/shots/${l}/apercu.jpg`,
       description: t.description,
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
       author: { '@type': 'Person', name: 'Abdelhafid Younes' },
@@ -105,11 +100,11 @@ ${alternates}
 <meta property="og:type" content="website">
 <meta property="og:locale" content="${t.ogLocale}">
 <meta property="og:url" content="${BASE}${dir(l)}">
-<meta property="og:image" content="${BASE}assets/shots/${l}/stock-clair.jpg">
+<meta property="og:image" content="${BASE}assets/shots/${l}/apercu.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${t.ogTitle}">
 <meta name="twitter:description" content="${t.ogDescription}">
-<meta name="twitter:image" content="${BASE}assets/shots/${l}/stock-clair.jpg">
+<meta name="twitter:image" content="${BASE}assets/shots/${l}/apercu.jpg">
 <meta name="apple-itunes-app" content="app-id=${APP_ID}">
 <script type="application/ld+json">${jsonLd(l, t)}</script>
 <link rel="icon" href="${r}assets/touch-icon.png">
@@ -193,9 +188,8 @@ ${t.features.items.map(feat).join('\n')}
 ${t.add.items.map(li).join('\n')}
       </ul>
     </div>
-    <div class="shots reveal">
-      ${shot(r, l, 'annonce', t.alt.listing)}
-      ${shot(r, l, 'ajouter', t.alt.add)}
+    <div class="shots solo reveal">
+      ${shot(r, l, 'veste', t.alt.jacket)}
     </div>
   </div>
 </section>

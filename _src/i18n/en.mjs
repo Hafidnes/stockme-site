@@ -53,9 +53,9 @@ export default {
     ],
   },
   alt: {
-    listing: 'StockMe’s “From a listing” tab: the “Paste link and import” button, under the “tap Share then StockMe” tip',
-    add: 'A Vinted listing imported into StockMe: a large card with photo, name and asking price, and an optional location',
-    stock: 'The StockMe inventory list: the Active tab, with margin and “Listed for” on the cards',
+    jacket: "Denim jacket, price and location",
+
+    stock: "Active inventory with photos and margins",
     item: 'An item’s details in StockMe: status pill, Record sale button, asking price and purchase price',
     finance: 'StockMe’s Finances screen: net profit, margin, comparison with the previous month and a Collected or Profit chart',
   },
@@ -95,7 +95,7 @@ export default {
   ipad: {
     "h2": "On iPad, everything fits on one screen.",
     p: "StockMe makes the most of the larger display instead of stretching the iPhone version.",
-    altStock: "StockMe on iPad: the inventory table on the left, the mechanical keyboard’s details on the right",
+    altStock: "Inventory and storage locations on iPad",
     altFinance: "StockMe on iPad: Finances figures on the left, recorded sales on the right",
     items: [
       [

@@ -53,9 +53,9 @@ export default {
     ],
   },
   alt: {
-    listing: 'O separador «De um anúncio» do StockMe: o botão «Colar a ligação e importar», sob a ajuda «toca em Partilhar e depois em StockMe»',
-    add: 'Um anúncio do Vinted importado no StockMe: cartão grande com fotografia, nome e preço anunciado, e localização opcional',
-    stock: 'A lista de inventário do StockMe: separador Ativos, com margem e «Online há» nos cartões',
+    jacket: "Casaco de ganga, preço e localização",
+
+    stock: "Stock ativo com fotos e margens",
     item: 'Os detalhes de um artigo no StockMe: etiqueta de estado, botão Registar venda, preço anunciado e preço de compra',
     finance: 'O ecrã Finanças do StockMe: lucro líquido, margem, comparação com o mês anterior e gráfico Recebido ou Lucro',
   },
@@ -95,7 +95,7 @@ export default {
   ipad: {
     "h2": "No iPad, tudo cabe num só ecrã.",
     p: "O StockMe aproveita o ecrã grande em vez de ampliar a versão para iPhone.",
-    altStock: "StockMe no iPad: a tabela do inventário à esquerda e os detalhes do teclado mecânico à direita",
+    altStock: "Tabela de artigos e localizações no iPad",
     altFinance: "StockMe no iPad: os números de Finanças à esquerda e as vendas registadas à direita",
     items: [
       [

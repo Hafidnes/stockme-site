@@ -54,9 +54,9 @@ export default {
     ],
   },
   alt: {
-    listing: 'L’onglet « Depuis une annonce » de StockMe : le bouton « Coller le lien et importer », sous l’aide « touche Partager puis StockMe »',
-    add: 'Une annonce Vinted importée dans StockMe : grande carte avec photo, nom et prix affiché, emplacement facultatif',
-    stock: 'La liste du stock dans StockMe : onglet Actifs, marge et « En ligne depuis » sur les cartes',
+    jacket: "Veste en jean, prix et emplacement",
+
+    stock: "Stock actif avec photos et marges",
     item: 'La fiche d’un article dans StockMe : pastille de statut, bouton Enregistrer la vente, prix affiché et prix d’achat',
     finance: 'L’écran Finance de StockMe : bénéfice net, marge, comparaison avec le mois précédent et graphique Encaissé ou Bénéfice',
   },
@@ -96,7 +96,7 @@ export default {
   ipad: {
     "h2": "Sur iPad, tout tient sur un écran.",
     p: "StockMe tire parti du grand écran au lieu d’agrandir la version iPhone.",
-    altStock: "StockMe sur iPad : le tableau du stock à gauche, la fiche du clavier mécanique à droite",
+    altStock: "Tableau des articles et des emplacements sur iPad",
     altFinance: "StockMe sur iPad : les chiffres de Finance à gauche, les ventes enregistrées à droite",
     items: [
       [
