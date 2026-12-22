@@ -129,7 +129,7 @@ ${css}
       <a href="#fonctions">${t.nav.features}</a>
       <a href="#ajouter">${t.nav.add}</a>
       <a href="#ventes">${t.nav.sales}</a>
-      <a href="#pro">StockMe Pro</a>
+      <a href="#pro">StockMe Pro</a>${l === 'fr' ? '\n      <a href="calculateur-marge-revente/">Calculateur marge</a>' : ''}
       <a href="#questions">${t.nav.faq}</a>
     </div>
     <details class="lang">
@@ -319,7 +319,7 @@ ${t.help.ps.map((p) => `      <p>${p}</p>`).join('\n')}
 </main>
 
 <footer>
-  <div class="wrap">
+  <div class="wrap">${l === 'fr' ? '\n    <a href="calculateur-marge-revente/">Calculateur de marge</a>' : ''}
     <a href="${r}privacy/#${l}">${t.footer.privacy}</a>
     <a href="mailto:abdelhafid.younes@gmail.com">${t.footer.contact}</a>
     <span class="sp"></span>
@@ -476,12 +476,14 @@ ${t.help.ps.map((p) => `      <p>${p}</p>`).join('\n')}
 const UPDATED = { fr: 'Mise à jour', en: 'Updated', es: 'Actualización', it: 'Aggiornamento', de: 'Aktualisiert', pt: 'Atualização' };
 const escHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 function privacyPage() {
-  const nav = LANGS.map((x) => `<a href="#${x}" hreflang="${x}" lang="${x}">${dicts[x].langName}</a>`).join('');
-  const articles = LANGS.map((x) => {
+  const policies = [...LANGS,'nl'];
+  UPDATED.nl='Bijgewerkt';
+  const nav = policies.map((x) => `<a href="#${x}" hreflang="${x}" lang="${x}">${dicts[x]?.langName ?? 'Nederlands'}</a>`).join('');
+  const articles = policies.map((x) => {
     const p = JSON.parse(readFileSync(join(here, 'privacy', `${x}.json`), 'utf8'));
     const sections = p.sections.map((s) => `<section><h2>${escHtml(s.title)}</h2><p>${escHtml(s.text)}</p></section>`).join('');
     return `<article id="${x}" lang="${x}">
-  <div class="top"><h1>${dicts[x].footer.privacy}</h1><a class="sw" href="../${dir(x)}">StockMe</a></div>
+  <div class="top"><h1>${dicts[x]?.footer.privacy ?? "Privacybeleid"}</h1><a class="sw" href="../${dir(x==="nl"?"en":x)}">StockMe</a></div>
   <p class="upd">${UPDATED[x]} : ${escHtml(p.updatedAt)}</p>
   ${sections}
 </article>`.replace(`${UPDATED[x]} :`, x === 'fr' ? `${UPDATED[x]}&nbsp;:` : `${UPDATED[x]}:`);
@@ -492,7 +494,7 @@ function privacyPage() {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>StockMe — Confidentialité · Privacy</title>
-<meta name="description" content="Politique de confidentialité de StockMe en français, anglais, espagnol, italien, allemand et portugais. StockMe privacy policy in six languages.">
+<meta name="description" content="Politique de confidentialité de StockMe en français, anglais, espagnol, italien, allemand, portugais et néerlandais. StockMe privacy policy in six languages.">
 <link rel="canonical" href="${BASE}privacy/">
 <link rel="icon" href="../assets/touch-icon.png">
 <style>
@@ -544,6 +546,7 @@ const altXml = LANGS.map((x) => `    <xhtml:link rel="alternate" hreflang="${x}"
   + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${BASE}en/"/>`;
 const sitemapUrls = [
   ...LANGS.map((l) => `  <url>\n    <loc>${BASE}${dir(l)}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>${l === 'fr' || l === 'en' ? '1.0' : '0.9'}</priority>\n${altXml}\n  </url>`),
+  `  <url>\n    <loc>${BASE}calculateur-marge-revente/</loc>\n    <lastmod>2026-12-10</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>`,
   `  <url>\n    <loc>${BASE}privacy/</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.4</priority>\n  </url>`,
 ].join('\n');
 writeFileSync(join(site, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sitemapUrls}\n</urlset>\n`);

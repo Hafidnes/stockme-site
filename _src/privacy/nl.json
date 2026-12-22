@@ -1,0 +1,33 @@
+{
+  "updatedAt": "22 december 2026",
+  "sections": [
+    {
+      "title": "Voorraadgegevens",
+      "text": "StockMe werkt zonder account. Artikelen, locaties, prijzen, notities en gekozen foto’s worden opgeslagen in de privéopslag van de app op je apparaat. StockMe stuurt ze niet naar een voorraadserver. Afhankelijk van je instellingen bij Apple of Google kan de systeemreservekopie van je apparaat deze gegevens bevatten."
+    },
+    {
+      "title": "Foto’s en reservekopieën",
+      "text": "Bij het kiezen van een afbeelding wordt toegang tot je foto’s gevraagd en bij het fotograferen van een artikel toegang tot de camera. Foto’s worden verkleind en naar de documentenmap van de app gekopieerd. Een geëxporteerde reservekopie bevat je artikelen, foto’s, locaties en geschiedenis. StockMe versleutelt die kopie niet. Je kiest zelf waar je die naartoe stuurt en moet ze veilig bewaren. Voordat een reservekopie wordt teruggezet, wordt een lokale herstelkopie gemaakt. Bij het verwijderen van de app kunnen lokale gegevens verloren gaan. Bewaar daarom een externe reservekopie. Suggesties voor fotocategorieën en advertentieconcepten worden op je apparaat gemaakt. Als je automatische reservekopieën inschakelt, blijven er twee lokale kopieën bewaard. Waar deze functie beschikbaar is, worden na bevestiging van een upload naar iCloud je voorraad en foto’s naar je persoonlijke iCloud-opslag bij Apple gestuurd. Bij het verwijderen van de app blijft deze kopie bestaan."
+    },
+    {
+      "title": "Advertenties importeren en externe afbeeldingen",
+      "text": "Wanneer je een advertentie importeert of vernieuwt, maakt StockMe verbinding met de betreffende website. Bij het weergeven en opslaan van externe afbeeldingen wordt ook verbinding gemaakt met de aanbieder ervan. Deze sites ontvangen daarbij noodzakelijkerwijs netwerkgegevens, waaronder je IP-adres. Het klembord wordt alleen gelezen wanneer je op ‘Link plakken’ tikt. Automatisch importeren kan niet worden gegarandeerd als een website geautomatiseerde toegang beperkt."
+    },
+    {
+      "title": "Aankopen van StockMe Pro",
+      "text": "Betalingen worden verwerkt door de winkel van Apple of Google. RevenueCat controleert transacties en toegangsrechten voor Pro aan de hand van een technische installatie- of klantcode, de gekochte producten en de aankoopstatus. StockMe ontvangt je betaalkaartgegevens niet. Deze uitwisseling is nodig om aankopen te activeren en te herstellen. Voor je de aankoop bevestigt, toont de winkel de prijs, de factureringsperiode en de eventuele verlengingsvoorwaarden van de gekozen aanbieding."
+    },
+    {
+      "title": "Optionele gebruiksstatistieken en technische diagnostiek",
+      "text": "Gebruiksstatistieken (PostHog, Europese serviceregio) zijn standaard uitgeschakeld. Je kunt je toestemming geven of intrekken via Instellingen > Privacy. Met je toestemming ontvangt PostHog algemene schermnamen en gebeurtenissen over imports, de eerste toegevoegde artikelen en verkopen, reservekopieën en Pro, plus technische informatie over de app en het apparaat. De context kan het verkoopplatform, de importmethode, de duur, een algemeen resultaat of een foutcode en informatie over Pro-aanbiedingen bevatten. Er kan een pseudonieme technische code worden gebruikt. Dit betekent geen volledige anonimiteit. Minimale technische foutdiagnostiek (Sentry, Europese hosting) is standaard uitgeschakeld en wordt met dezelfde toestemming ingeschakeld om technische fouten op te sporen, waaronder mislukte imports en reservekopieën. Rapporten zijn strikt beperkt tot fouttypen, locaties in de code en importcontext met alleen het platform, de methode en technische codes. Ze bevatten geen gebruikerscode en er wordt geen IP-adres opgeslagen. Bij deze gebeurtenissen worden nooit artikeltitels, advertentielinks, notities, foto’s, artikelcodes of gedetailleerde browsegegevens verzonden. De diensten worden niet gebruikt voor reclame of om je in andere apps te volgen. Automatische geolocatie door PostHog is uitgeschakeld voor nieuwe gebeurtenissen. De aanbieders kunnen je IP-adres nog wel verwerken om verzoeken te verzenden en te beveiligen. Als je je toestemming intrekt, blijven eerder verzonden gegevens bewaard."
+    },
+    {
+      "title": "Bewaren en verwijderen",
+      "text": "Lokale gegevens blijven bewaard totdat je ze of de app verwijdert, afhankelijk van de reservekopieën van je apparaat. Geëxporteerde kopieën blijven bij de ontvangers totdat je ze verwijdert. De winkel en RevenueCat bewaren aankoopgegevens volgens hun eigen beleid en verplichtingen. Intrekking van je toestemming stopt toekomstige optionele verzendingen, maar verwijdert eerder verzonden gegevens niet automatisch. Gebruik de contactgegevens hieronder om bij de uitgever inzage in of verwijdering van gegevens te vragen."
+    },
+    {
+      "title": "Verwerkingsverantwoordelijke en contact",
+      "text": "Abdelhafid Younes is de uitgever en verwerkingsverantwoordelijke van StockMe. Contact: abdelhafid.younes@gmail.com. Binnen de geldende grenzen kun je je rechten op inzage, rectificatie, wissing en intrekking van toestemming uitoefenen en een klacht indienen bij de CNIL of je lokale gegevensbeschermingsautoriteit."
+    }
+  ]
+}
